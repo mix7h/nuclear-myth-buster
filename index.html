@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuclear Energy — Fear vs. Facts</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#060608; --deep:#0a0c12; --panel:#0f1219;
+  --border:#1e2535; --border-glow:#2a3550;
+  --text:#c8d4e8; --text-dim:#5a6a85; --text-bright:#e8f0ff;
+  --danger:#ff3c3c; --amber:#f5a623;
+  --green:#00e5a0; --green-dim:#005a3e;
+  --blue:#4a9eff; --nuclear:#d4ff00;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Rajdhani',sans-serif;background:var(--black);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.07) 2px,rgba(0,0,0,.07) 4px);pointer-events:none;z-index:9999}
+
+/* ── SCREEN SYSTEM ─────────────────────────────── */
+.S{
+  display:none;
+  opacity:0;
+  pointer-events:none;
+}
+/* flex screens */
+.S.flex{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:40px 20px;
+}
+/* phase screens */
+.S.phase{
+  display:block;
+  padding:90px 20px 60px;
+  min-height:100vh;
+}
+/* visible = fully shown with pointer events */
+.S.visible{
+  opacity:1;
+  pointer-events:auto;
+}
+/* entrance animation class */
+.S.entering{
+  animation:screenIn .55s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes screenIn{
+  from{opacity:0;transform:translateY(22px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+/* exit animation class */
+.S.exiting{
+  animation:screenOut .28s ease-in forwards;
+  pointer-events:none;
+}
+@keyframes screenOut{
+  from{opacity:1;transform:translateY(0)}
+  to  {opacity:0;transform:translateY(-14px)}
+}
+
+/* ── INTRO ──────────────────────────────────────── */
+#s-intro{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;position:relative;overflow:hidden}
+.rbg{position:absolute;border-radius:50%;border:1px solid rgba(212,255,0,.06);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse-r 4s ease-in-out infinite}
+.rbg:nth-child(1){width:800px;height:800px}
+.rbg:nth-child(2){width:580px;height:580px;animation-delay:.5s;border-color:rgba(212,255,0,.1)}
+.rbg:nth-child(3){width:380px;height:380px;animation-delay:1s;border-color:rgba(212,255,0,.16)}
+.rbg:nth-child(4){width:220px;height:220px;animation-delay:1.5s;border-color:rgba(212,255,0,.25)}
+@keyframes pulse-r{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.04);opacity:1}}
+.ic{position:relative;z-index:10;text-align:center;padding:40px}
+.hi{font-size:80px;display:block;animation:spin-s 20s linear infinite}
+@keyframes spin-s{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.i-title{font-family:'Orbitron',monospace;font-size:clamp(40px,8vw,88px);font-weight:900;color:var(--nuclear);text-shadow:0 0 40px rgba(212,255,0,.5);line-height:1}
+.i-sub{font-family:'Orbitron',monospace;font-size:clamp(13px,2.5vw,20px);color:var(--danger);letter-spacing:.35em;margin:6px 0 28px;text-transform:uppercase}
+.i-desc{font-size:19px;color:var(--text-dim);max-width:580px;margin:0 auto 50px;line-height:1.65;font-weight:300}
+
+/* ── BUTTONS ─────────────────────────────────────── */
+.btn-p,.btn-n,.btn-b{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:.18em;padding:16px 44px;background:transparent;cursor:pointer;transition:all .25s;text-transform:uppercase;clip-path:polygon(9px 0%,100% 0%,calc(100% - 9px) 100%,0% 100%)}
+.btn-p{border:2px solid var(--nuclear);color:var(--nuclear)}
+.btn-p:hover{background:var(--nuclear);color:var(--black)}
+.btn-n{border:1px solid var(--nuclear);color:var(--nuclear)}
+.btn-n:hover{background:var(--nuclear);color:var(--black)}
+.btn-b{border:1px solid var(--border-glow);color:var(--text-dim)}
+.btn-b:hover{border-color:var(--text);color:var(--text)}
+
+/* ── LABEL / TITLE / DESC ────────────────────────── */
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.4em;color:var(--danger);text-transform:uppercase;margin-bottom:10px}
+.ttl{font-family:'Orbitron',monospace;font-size:clamp(26px,4.5vw,50px);font-weight:700;color:var(--text-bright);margin-bottom:12px}
+.ttl span{color:var(--nuclear)}
+.dsc{font-size:17px;color:var(--text-dim);max-width:520px;line-height:1.6;margin-bottom:0}
+
+/* ── NAV BAR ─────────────────────────────────────── */
+#nav{position:fixed;top:0;left:0;right:0;background:rgba(6,6,8,.96);border-bottom:1px solid var(--border);padding:11px 28px;display:none;align-items:center;gap:18px;z-index:1000;backdrop-filter:blur(10px)}
+#nav.on{display:flex}
+.nav-logo{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--nuclear);white-space:nowrap}
+.dots{display:flex;gap:5px;flex:1;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border-glow);cursor:pointer;transition:all .3s}
+.dot.done{background:var(--green)}
+.dot.active{background:var(--nuclear);box-shadow:0 0 8px var(--nuclear);width:22px;border-radius:4px}
+#nav-fear{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--danger);white-space:nowrap}
+
+/* ── QUESTION CARDS ──────────────────────────────── */
+.qwrap{width:100%;max-width:700px}
+.qcard{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--danger);padding:22px;margin-bottom:14px}
+.qt{font-size:17px;color:var(--text-bright);margin-bottom:14px;font-weight:500}
+.orow{display:flex;gap:10px}
+.obtn{flex:1;padding:12px;background:transparent;border:1px solid var(--border-glow);color:var(--text-dim);cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;transition:all .2s}
+.obtn:hover{border-color:var(--blue);color:var(--blue)}
+.obtn.y{background:rgba(255,60,60,.1);border-color:var(--danger);color:var(--danger)}
+.obtn.n{background:rgba(0,229,160,.1);border-color:var(--green);color:var(--green)}
+
+/* ── FEAR GRID ───────────────────────────────────── */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:780px;width:100%;margin:36px 0}
+.fcard{background:var(--panel);border:1px solid var(--border);padding:28px 18px;text-align:center;cursor:pointer;transition:all .3s}
+.fcard:hover{border-color:var(--danger);transform:translateY(-3px)}
+.fcard.sel{border-color:var(--danger);background:rgba(255,60,60,.08)}
+.fi{font-size:44px;margin-bottom:10px;display:block}
+.fl{font-size:15px;font-weight:600;color:var(--text-bright)}
+
+/* ── PHASE CONTAINER ─────────────────────────────── */
+.pc{max-width:900px;margin:0 auto}
+.pbadge{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.38em;color:var(--nuclear);text-transform:uppercase;margin-bottom:10px}
+.pnav-btns{display:flex;gap:14px;margin-top:46px;justify-content:flex-end}
+
+/* ── SIMULATOR ───────────────────────────────────── */
+.simbox{background:var(--panel);border:1px solid var(--border);padding:36px}
+.sim-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.sim-ttl{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--green);text-transform:uppercase}
+.sim-st{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:5px 14px;background:rgba(0,229,160,.1);border:1px solid var(--green);color:var(--green);transition:all .3s}
+.sim-st.bad{background:rgba(255,60,60,.1);border-color:var(--danger);color:var(--danger)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:26px}
+.cg label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--text-dim);margin-bottom:9px;text-transform:uppercase}
+.cslide{width:100%;-webkit-appearance:none;height:5px;background:var(--border-glow);outline:none}
+.cslide::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;background:var(--nuclear);cursor:pointer;border:2px solid var(--black);box-shadow:0 0 8px rgba(212,255,0,.5)}
+.sv{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--nuclear);margin-top:7px}
+.tgbtn{width:100%;padding:13px;background:rgba(0,229,160,.1);border:1px solid var(--green);color:var(--green);font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;cursor:pointer;transition:all .3s;text-transform:uppercase}
+.tgbtn.off{background:rgba(255,60,60,.05);border-color:var(--border-glow);color:var(--text-dim)}
+.warnbox{padding:18px;background:rgba(255,60,60,.05);border:1px solid rgba(255,60,60,.3);border-left:3px solid var(--danger);font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--danger);margin-top:18px;display:none}
+@keyframes bl{0%,100%{border-left-color:var(--danger)}50%{border-left-color:transparent}}
+.warnbox.on{display:block;animation:bl 1s ease infinite}
+.safemsg{padding:18px;background:rgba(0,229,160,.05);border:1px solid var(--green-dim);border-left:3px solid var(--green);font-size:15px;color:var(--green);margin-top:18px;display:none}
+.safemsg.on{display:block}
+
+/* ── WORLD ───────────────────────────────────────── */
+.worldbox{background:var(--panel);border:1px solid var(--border);padding:36px;text-align:center}
+.we{font-size:70px;transition:filter .8s,opacity .8s;margin-bottom:16px;line-height:1.4}
+.we.dark{filter:brightness(.15) sepia(1);animation:flk .5s ease infinite}
+@keyframes flk{0%,100%{opacity:1}50%{opacity:.6}}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.sbox{background:var(--deep);border:1px solid var(--border);padding:18px;text-align:center}
+.slbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--text-dim);text-transform:uppercase;margin-bottom:7px}
+.sval{font-family:'Orbitron',monospace;font-size:26px;font-weight:700;color:var(--green);transition:all .4s}
+.sval.bad{color:var(--danger);animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.rem-btn{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:.1em;padding:16px 36px;background:transparent;border:2px solid var(--danger);color:var(--danger);cursor:pointer;transition:all .3s;text-transform:uppercase;margin-top:26px;clip-path:polygon(9px 0%,100% 0%,calc(100% - 9px) 100%,0% 100%)}
+.rem-btn:hover{background:var(--danger);color:var(--black)}
+.res-btn{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:.1em;padding:16px 36px;background:transparent;border:2px solid var(--green);color:var(--green);cursor:pointer;transition:all .3s;text-transform:uppercase;margin-top:12px;display:none;clip-path:polygon(9px 0%,100% 0%,calc(100% - 9px) 100%,0% 100%)}
+.res-btn:hover{background:var(--green);color:var(--black)}
+.res-btn.on{display:inline-block}
+
+/* ── COMPARE ─────────────────────────────────────── */
+.cmpbox{background:var(--panel);border:1px solid var(--border);padding:36px}
+.cmp-labels{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim);text-transform:uppercase;margin-bottom:10px}
+.cmp-labels span:last-child{color:var(--nuclear)}
+input[type=range]#cslider{width:100%;-webkit-appearance:none;height:7px;background:linear-gradient(to right,#555,var(--nuclear));outline:none;cursor:pointer}
+input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;background:var(--black);border:3px solid var(--nuclear);cursor:pointer;box-shadow:0 0 12px rgba(212,255,0,.5)}
+.mdata{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.mbox{background:var(--deep);border:1px solid var(--border);padding:18px}
+.mn{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--text-dim);text-transform:uppercase;margin-bottom:10px}
+.mbar{height:7px;background:var(--border);margin-bottom:7px}
+.mfill{height:100%;background:var(--danger);transition:width .45s ease}
+.mfill.g{background:var(--nuclear)}
+.mv{font-family:'Orbitron',monospace;font-size:20px;font-weight:700;color:var(--text-bright)}
+.mu{font-size:11px;color:var(--text-dim);font-family:'IBM Plex Mono',monospace}
+.cverd{margin-top:20px;padding:18px;background:rgba(212,255,0,.05);border:1px solid rgba(212,255,0,.15);font-size:15px;color:var(--nuclear);display:none}
+
+/* ── QUIZ ────────────────────────────────────────── */
+.qprog{display:flex;gap:5px;margin-bottom:26px}
+.qstep{height:3px;flex:1;background:var(--border);transition:background .3s}
+.qstep.done{background:var(--green)}.qstep.active{background:var(--nuclear)}
+.qcard-g{background:var(--panel);border:1px solid var(--border);padding:36px;text-align:center}
+.qimg{font-size:76px;margin-bottom:16px;display:block}
+.qqst{font-size:21px;color:var(--text-bright);margin-bottom:26px;font-weight:600}
+.qopts{display:flex;gap:14px;justify-content:center}
+.qopt{padding:14px 36px;background:transparent;border:1px solid var(--border-glow);color:var(--text-dim);cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;transition:all .2s;text-transform:uppercase}
+.qopt:hover{border-color:var(--nuclear);color:var(--nuclear)}
+.qopt.ok{background:rgba(0,229,160,.1);border-color:var(--green);color:var(--green)}
+.qopt.no{background:rgba(255,60,60,.1);border-color:var(--danger);color:var(--danger)}
+.qfact{margin-top:20px;padding:18px;background:rgba(212,255,0,.05);border:1px solid rgba(212,255,0,.2);border-left:3px solid var(--nuclear);font-size:14px;color:var(--nuclear);text-align:left;display:none}
+.qfact.on{display:block;animation:fadeIn .35s ease}
+.qnxt{margin-top:16px;padding:12px 36px;background:transparent;border:1px solid var(--nuclear);color:var(--nuclear);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;transition:all .3s;display:none;text-transform:uppercase}
+.qnxt:hover{background:var(--nuclear);color:var(--black)}
+.qnxt.on{display:inline-block}
+
+/* ── TIMELINE ────────────────────────────────────── */
+.tl{position:relative;padding-left:38px}
+.tl::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--danger),var(--amber),var(--green))}
+.tli{position:relative;margin-bottom:4px;cursor:pointer}
+.tldot{position:absolute;left:-32px;top:22px;width:13px;height:13px;border-radius:50%;background:var(--border-glow);border:2px solid var(--border);transition:all .3s}
+.tli.open .tldot{background:var(--nuclear);border-color:var(--nuclear);box-shadow:0 0 9px var(--nuclear)}
+.tlhdr{background:var(--panel);border:1px solid var(--border);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;transition:border-color .3s}
+.tli.open .tlhdr{border-color:var(--nuclear)}
+.tly{font-family:'Orbitron',monospace;font-size:26px;font-weight:900}
+.tln{font-size:17px;color:var(--text-bright);font-weight:600}
+.tla{font-size:18px;color:var(--text-dim);transition:transform .3s}
+.tli.open .tla{transform:rotate(90deg);color:var(--nuclear)}
+.tlbody{display:none;padding:22px;background:rgba(212,255,0,.03);border:1px solid rgba(212,255,0,.1);border-top:none;margin-bottom:14px}
+.tli.open .tlbody{display:block;animation:fadeIn .3s ease}
+.tlst{margin-bottom:14px}
+.tlst-ttl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--nuclear);text-transform:uppercase;margin-bottom:5px}
+.tlst p{font-size:15px;color:var(--text);line-height:1.6}
+
+/* ── INFO CARDS ──────────────────────────────────── */
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:26px 0}
+.icard{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--nuclear);padding:22px}
+.ict{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--nuclear);text-transform:uppercase;margin-bottom:10px}
+.icard p{font-size:15px;color:var(--text);line-height:1.6}
+.hstat{font-family:'Orbitron',monospace;font-size:34px;font-weight:900;color:var(--nuclear);display:block;margin:8px 0 3px}
+
+/* ── RESULTS ─────────────────────────────────────── */
+.rwrap{max-width:700px;width:100%;text-align:center}
+.fcmp{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin:36px 0}
+.fbox{background:var(--panel);border:1px solid var(--border);padding:28px}
+.fblbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--text-dim);text-transform:uppercase;margin-bottom:14px}
+.fpct{font-family:'Orbitron',monospace;font-size:56px;font-weight:900;line-height:1}
+.fpct.bf{color:var(--danger)}.fpct.af{color:var(--green)}
+.vsa{font-family:'Orbitron',monospace;font-size:28px;color:var(--nuclear)}
+.rmsg{background:rgba(212,255,0,.05);border:1px solid rgba(212,255,0,.2);padding:28px;margin:18px 0;font-size:18px;color:var(--nuclear);line-height:1.65;font-weight:500}
+.disc{display:grid;gap:10px}
+.di{display:flex;gap:14px;align-items:flex-start;padding:12px;background:var(--deep);border:1px solid var(--border)}
+.di span:first-child{font-size:22px;flex-shrink:0}
+.di span:last-child{font-size:14px;color:var(--text);line-height:1.5}
+
+/* ── MUTE BTN ────────────────────────────────────── */
+#mute-btn{position:fixed;bottom:20px;right:20px;z-index:10000;background:rgba(15,18,25,.92);border:1px solid var(--border-glow);color:var(--nuclear);font-size:20px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:all .2s;box-shadow:0 0 10px rgba(212,255,0,.15);display:flex;align-items:center;justify-content:center}
+#mute-btn:hover{box-shadow:0 0 18px rgba(212,255,0,.4);border-color:var(--nuclear)}
+
+@media(max-width:600px){
+  .cgrid,.mdata,.srow{grid-template-columns:1fr}
+  .fcmp{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .vsa{transform:rotate(90deg)}
+  .qopts,.orow{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- MUTE BUTTON -->
+<button id="mute-btn" title="Toggle Sound" onclick="SND.toggle()">🔊</button>
+
+<!-- ══════════════════ INTRO ══════════════════ -->
+<div id="s-intro">
+  <div class="rbg"></div><div class="rbg"></div><div class="rbg"></div><div class="rbg"></div>
+  <div class="ic">
+    <span class="hi">☢️</span>
+    <div class="i-title">NUCLEAR</div>
+    <div class="i-sub">Energy</div>
+    <p class="i-desc">Fear comes from misunderstanding — not from knowledge.<br>Before we explain anything, we want to know <em>you</em>.</p>
+    <button class="btn-p" onclick="introEnter()">ENTER THE FACILITY</button>
+  </div>
+</div>
+
+<!-- ══════════════════ PRE-TEST ══════════════════ -->
+<div id="s-pretest" class="S flex">
+  <div style="text-align:center;margin-bottom:46px">
+    <div class="lbl">Step 01 / Calibration</div>
+    <div class="ttl">Fear Assessment</div>
+    <p class="dsc">Answer honestly. There are no wrong answers — only your current beliefs.</p>
+  </div>
+  <div class="qwrap">
+    <div class="qcard"><div class="qt">Can a nuclear power plant explode like an atomic bomb?</div><div class="orow"><button class="obtn" id="pre-1-y" onclick="qa('pre',1,'y')">YES — I think so</button><button class="obtn" id="pre-1-n" onclick="qa('pre',1,'n')">NO — I don't think so</button></div></div>
+    <div class="qcard"><div class="qt">Is nuclear energy one of the most dangerous energy sources today?</div><div class="orow"><button class="obtn" id="pre-2-y" onclick="qa('pre',2,'y')">YES — It is</button><button class="obtn" id="pre-2-n" onclick="qa('pre',2,'n')">NO — Not necessarily</button></div></div>
+    <div class="qcard"><div class="qt">Does nuclear waste get released into the environment regularly?</div><div class="orow"><button class="obtn" id="pre-3-y" onclick="qa('pre',3,'y')">YES — I believe so</button><button class="obtn" id="pre-3-n" onclick="qa('pre',3,'n')">NO — It's contained</button></div></div>
+    <div class="qcard"><div class="qt">Is nuclear technology mainly a tool for destruction?</div><div class="orow"><button class="obtn" id="pre-4-y" onclick="qa('pre',4,'y')">YES — Mostly</button><button class="obtn" id="pre-4-n" onclick="qa('pre',4,'n')">NO — It has peaceful uses</button></div></div>
+    <div class="qcard"><div class="qt">Would you feel unsafe living 50 km from a modern nuclear plant?</div><div class="orow"><button class="obtn" id="pre-5-y" onclick="qa('pre',5,'y')">YES — I would</button><button class="obtn" id="pre-5-n" onclick="qa('pre',5,'n')">NO — I'd be fine</button></div></div>
+    <div style="text-align:right;margin-top:22px"><button class="btn-n" onclick="submitPre()">CALCULATE MY FEAR LEVEL →</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════ FEAR SELECT ══════════════════ -->
+<div id="s-fear" class="S flex">
+  <div style="text-align:center">
+    <div class="lbl">Step 02 / Personalization</div>
+    <div class="ttl">What scares you most?</div>
+    <p class="dsc">Select all that apply. The experience will be tailored to your fears.</p>
+  </div>
+  <div class="fgrid">
+    <div class="fcard" id="fc-explosion" onclick="tf('explosion')"><span class="fi">💥</span><div class="fl">Explosions</div></div>
+    <div class="fcard" id="fc-waste"     onclick="tf('waste')"    ><span class="fi">🗑️</span><div class="fl">Nuclear Waste</div></div>
+    <div class="fcard" id="fc-radiation" onclick="tf('radiation')"><span class="fi">☢️</span><div class="fl">Radiation</div></div>
+    <div class="fcard" id="fc-env"       onclick="tf('env')"      ><span class="fi">🌍</span><div class="fl">Environmental Damage</div></div>
+    <div class="fcard" id="fc-war"       onclick="tf('war')"      ><span class="fi">☠️</span><div class="fl">War &amp; Weapons</div></div>
+  </div>
+  <button class="btn-n" onclick="startJourney()">START MY JOURNEY →</button>
+</div>
+
+<!-- ══════════════════ NAV BAR ══════════════════ -->
+<nav id="nav">
+  <div class="nav-logo">☢ NUCLEAR</div>
+  <div class="dots">
+    <div class="dot" id="d1" onclick="gp(1)"></div>
+    <div class="dot" id="d2" onclick="gp(2)"></div>
+    <div class="dot" id="d3" onclick="gp(3)"></div>
+    <div class="dot" id="d4" onclick="gp(4)"></div>
+    <div class="dot" id="d5" onclick="gp(5)"></div>
+  </div>
+  <div id="nav-fear">FEAR: --%</div>
+</nav>
+
+<!-- ══════════════════ PHASE 1 – SIMULATOR ══════════════════ -->
+<div id="s-p1" class="S phase">
+  <div class="pc">
+    <div class="pbadge">Phase 01</div>
+    <div class="ttl">Run the <span>Reactor</span></div>
+    <p class="dsc" style="margin-bottom:28px">Take control. Try to cause a meltdown. Discover why it's harder than you think.</p>
+    <div class="simbox">
+      <div class="sim-hdr">
+        <div class="sim-ttl">⬡ REACTOR CORE — UNIT 1</div>
+        <div class="sim-st" id="sim-st">● STABLE</div>
+      </div>
+      <div class="cgrid">
+        <div class="cg"><label>Control Rod Insertion (%)</label><input type="range" class="cslide" id="rod" min="0" max="100" value="75" oninput="updSim()"><div class="sv" id="rodv">75%</div></div>
+        <div class="cg"><label>Cooling Flow Rate (%)</label><input type="range" class="cslide" id="cool" min="0" max="100" value="85" oninput="updSim()"><div class="sv" id="coolv">85%</div></div>
+        <div class="cg"><label>Core Temperature (°C)</label><div class="sv" id="tempv" style="font-size:30px">287°C</div><div style="height:5px;background:var(--border);margin-top:7px"><div id="tbar" style="height:100%;width:28%;background:var(--green);transition:width .4s,background .4s"></div></div></div>
+        <div class="cg"><label>Safety Systems</label><button class="tgbtn" id="safebtn" onclick="tglSafe()">● ACTIVE — CLICK TO DISABLE</button><div style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim)">Emergency Core Cooling: <span id="eccs" style="color:var(--green)">ONLINE</span></div></div>
+      </div>
+      <div class="warnbox" id="swarn">⚠ SCRAM INITIATED — Emergency control rods deployed automatically. Core temperature returning to safe range. You cannot override this.</div>
+      <div class="safemsg" id="smsg">✓ Notice: even when you pushed the limits, the reactor protected itself. Modern plants have passive safety systems that work without human action or electricity. This is why a nuclear plant cannot explode like a bomb.</div>
+    </div>
+    <div id="fc-expl-cards" class="igrid" style="display:none">
+      <div class="icard"><div class="ict">💥 Reactor vs. Bomb</div><p>A nuclear bomb requires 90%+ enriched uranium. Power plants use 3–5%. An explosion is physically impossible in a reactor.</p></div>
+      <div class="icard"><div class="ict">Chernobyl — The Real Story</div><p>Chernobyl was a steam explosion from a flawed Soviet design — not nuclear. Modern Gen-III+ reactors cannot replicate that failure.</p></div>
+    </div>
+    <div class="pnav-btns"><button class="btn-n" onclick="gp(2)">NEXT PHASE →</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════ PHASE 2 – WORLD WITHOUT NUCLEAR ══════════════════ -->
+<div id="s-p2" class="S phase">
+  <div class="pc">
+    <div class="pbadge">Phase 02</div>
+    <div class="ttl">Press the <span>Button</span></div>
+    <p class="dsc" style="margin-bottom:28px">You want nuclear gone? Press the button and see what happens to the world.</p>
+    <div class="worldbox">
+      <div class="we" id="we">🏥 💡 🏭 🚀 🌊 🏗️ ⚡ 🏥 💡 🌏</div>
+      <p id="wcap" style="font-size:16px;color:var(--text-dim);max-width:480px;margin:0 auto">Right now: 440 nuclear reactors power ~10% of global electricity. Hospitals use nuclear medicine daily. Satellites run on nuclear power.</p>
+      <div class="srow">
+        <div class="sbox"><div class="slbl">Nuclear Plants Active</div><div class="sval" id="sv1">440</div></div>
+        <div class="sbox"><div class="slbl">CO₂ Saved (M tons/yr)</div><div class="sval" id="sv2">2,000</div></div>
+        <div class="sbox"><div class="slbl">Lives via Nuclear Medicine</div><div class="sval" id="sv3">40M+</div></div>
+      </div>
+      <div style="text-align:center;margin-top:26px">
+        <button class="rem-btn" id="rembtn" onclick="rmNuclear()">⚡ REMOVE NUCLEAR ENERGY</button><br>
+        <button class="res-btn" id="resbtn" onclick="rstNuclear()">↩ BRING IT BACK</button>
+      </div>
+    </div>
+    <div id="fc-env-cards" class="igrid" style="display:none">
+      <div class="icard"><div class="ict">🌍 Cleanest Energy Source</div><p>Nuclear produces ~4g CO₂ per kWh — less than solar, wind, and far less than gas or coal.</p><span class="hstat">4g</span><span style="font-size:12px;color:var(--text-dim)">CO₂/kWh vs. 820g for coal</span></div>
+    </div>
+    <div class="pnav-btns"><button class="btn-b" onclick="gp(1)">← BACK</button><button class="btn-n" onclick="gp(3)">NEXT PHASE →</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════ PHASE 3 – COMPARE ══════════════════ -->
+<div id="s-p3" class="S phase">
+  <div class="pc">
+    <div class="pbadge">Phase 03</div>
+    <div class="ttl">You <span>Decide</span></div>
+    <p class="dsc" style="margin-bottom:28px">Drag the slider. Compare coal and nuclear across every dimension that matters.</p>
+    <div class="cmpbox">
+      <div class="cmp-labels"><span>⬛ COAL (100%)</span><span>☢️ NUCLEAR (100%)</span></div>
+      <input type="range" id="cslider" min="0" max="100" value="50" oninput="updCmp(this.value)">
+      <div id="clbl" style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-dim);margin:12px 0">50% Coal / 50% Nuclear</div>
+      <div class="mdata">
+        <div class="mbox"><div class="mn">Deaths per TWh</div><div class="mbar"><div class="mfill" id="mb1" style="width:50%"></div></div><div class="mv" id="mv1">--</div><div class="mu">people per TWh</div></div>
+        <div class="mbox"><div class="mn">CO₂ Emissions</div><div class="mbar"><div class="mfill" id="mb2" style="width:50%"></div></div><div class="mv" id="mv2">--</div><div class="mu">grams per kWh</div></div>
+        <div class="mbox"><div class="mn">Land Use</div><div class="mbar"><div class="mfill g" id="mb3" style="width:50%"></div></div><div class="mv" id="mv3">--</div><div class="mu">km² per TWh</div></div>
+      </div>
+      <div class="cverd" id="cverd"></div>
+    </div>
+    <div class="pnav-btns"><button class="btn-b" onclick="gp(2)">← BACK</button><button class="btn-n" onclick="gp(4)">NEXT PHASE →</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════ PHASE 4 – QUIZ ══════════════════ -->
+<div id="s-p4" class="S phase">
+  <div class="pc">
+    <div class="pbadge">Phase 04</div>
+    <div class="ttl">Nuclear or <span>Not?</span></div>
+    <p class="dsc" style="margin-bottom:28px">Quick game: is each item nuclear-related or not? Break the automatic association.</p>
+    <div style="max-width:700px;margin:0 auto">
+      <div class="qprog" id="qprog"></div>
+      <div class="qcard-g" id="qcard"></div>
+    </div>
+    <div class="pnav-btns" id="p4btns" style="display:none"><button class="btn-b" onclick="gp(3)">← BACK</button><button class="btn-n" onclick="gp(5)">NEXT PHASE →</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════ PHASE 5 – TIMELINE ══════════════════ -->
+<div id="s-p5" class="S phase">
+  <div class="pc">
+    <div class="pbadge">Phase 05</div>
+    <div class="ttl">The <span>Time Machine</span></div>
+    <p class="dsc" style="margin-bottom:36px">Your fear might be built on an old image. See how nuclear safety has evolved.</p>
+    <div class="tl" id="tl"></div>
+    <div style="margin-top:26px;padding:18px;background:rgba(212,255,0,.05);border:1px solid rgba(212,255,0,.15)">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--nuclear);text-transform:uppercase;margin-bottom:7px">Key Insight</div>
+      <p style="font-size:16px;color:var(--text);line-height:1.7">Today's Gen-IV reactors use <strong style="color:var(--nuclear)">passive safety</strong> — they physically cannot melt down, even without human intervention or electricity. The fear many people hold is based on 1970s–80s technology.</p>
+    </div>
+    <div class="pnav-btns"><button class="btn-b" onclick="gp(4)">← BACK</button><button class="btn-n" style="background:var(--nuclear);color:var(--black);border-color:var(--nuclear)" onclick="goPost()">TAKE THE FINAL TEST →</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════ POST-TEST ══════════════════ -->
+<div id="s-post" class="S flex">
+  <div style="text-align:center;margin-bottom:46px">
+    <div class="lbl">Final Step / Re-Calibration</div>
+    <div class="ttl">Same Questions.</div>
+    <p class="dsc">Answer again — with everything you've just experienced in mind.</p>
+  </div>
+  <div class="qwrap">
+    <div class="qcard"><div class="qt">Can a nuclear power plant explode like an atomic bomb?</div><div class="orow"><button class="obtn" id="pst-1-y" onclick="qa('pst',1,'y')">YES — I still think so</button><button class="obtn" id="pst-1-n" onclick="qa('pst',1,'n')">NO — I understand now</button></div></div>
+    <div class="qcard"><div class="qt">Is nuclear energy one of the most dangerous energy sources today?</div><div class="orow"><button class="obtn" id="pst-2-y" onclick="qa('pst',2,'y')">YES — Still dangerous</button><button class="obtn" id="pst-2-n" onclick="qa('pst',2,'n')">NO — Data changed my view</button></div></div>
+    <div class="qcard"><div class="qt">Does nuclear waste get released into the environment regularly?</div><div class="orow"><button class="obtn" id="pst-3-y" onclick="qa('pst',3,'y')">YES — I still believe so</button><button class="obtn" id="pst-3-n" onclick="qa('pst',3,'n')">NO — It's carefully contained</button></div></div>
+    <div class="qcard"><div class="qt">Is nuclear technology mainly a tool for destruction?</div><div class="orow"><button class="obtn" id="pst-4-y" onclick="qa('pst',4,'y')">YES — Mostly still</button><button class="obtn" id="pst-4-n" onclick="qa('pst',4,'n')">NO — It saves more lives</button></div></div>
+    <div class="qcard"><div class="qt">Would you feel unsafe living 50 km from a modern nuclear plant?</div><div class="orow"><button class="obtn" id="pst-5-y" onclick="qa('pst',5,'y')">YES — Still uncomfortable</button><button class="obtn" id="pst-5-n" onclick="qa('pst',5,'n')">NO — More comfortable now</button></div></div>
+    <div style="text-align:right;margin-top:22px"><button class="btn-n" onclick="showRes()">SEE MY RESULTS →</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════ RESULTS ══════════════════ -->
+<div id="s-res" class="S flex">
+  <div class="rwrap">
+    <div class="lbl" style="text-align:center;font-size:13px;letter-spacing:.3em;color:var(--nuclear)">Mission Complete</div>
+    <div class="ttl" style="text-align:center;font-size:clamp(30px,6vw,56px)">Your Fear Level</div>
+    <div class="fcmp">
+      <div class="fbox"><div class="fblbl">Before</div><div class="fpct bf" id="rbefore">--%</div><div style="font-size:12px;color:var(--text-dim);margin-top:7px">Fear Score</div></div>
+      <div class="vsa">→</div>
+      <div class="fbox"><div class="fblbl">After</div><div class="fpct af" id="rafter">--%</div><div style="font-size:12px;color:var(--text-dim);margin-top:7px">Fear Score</div></div>
+    </div>
+    <div class="rmsg" id="rmsg"></div>
+    <div style="padding:22px;background:var(--panel);border:1px solid var(--border);margin:0 0 28px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--text-dim);text-transform:uppercase;margin-bottom:16px">What you discovered today</div>
+      <div class="disc" id="disc"></div>
+    </div>
+    <p style="font-family:'Orbitron',monospace;font-size:16px;color:var(--nuclear);margin-bottom:12px">"Science itself is neutral — it is human choice that determines its outcome."</p>
+    <p style="font-size:14px;color:var(--text-dim);margin-bottom:28px">In the end, it comes down to who presses the button.</p>
+    <button class="btn-p" onclick="restart()">START OVER</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════
+const PRE={}, PST={};
+let fears=[], phase=0, safeOn=true, worldGone=false;
+let qi=0, qs=0, qDone=false;
+
+// ══════════════════════════════════════════════
+//  SCREEN ROUTER  — smooth fade-out → fade-in
+// ══════════════════════════════════════════════
+// Map: id → which layout class to apply
+const SCREENS = {
+  's-pretest':'flex','s-fear':'flex',
+  's-p1':'phase','s-p2':'phase','s-p3':'phase','s-p4':'phase','s-p5':'phase',
+  's-post':'flex','s-res':'flex',
+};
+
+let _transitioning = false;
+
+function go(targetId){
+  // Find currently visible screen (not intro)
+  const current = document.querySelector('.S.visible');
+  const target  = document.getElementById(targetId);
+  if(!target || target === current) return;
+
+  // If nothing is visible yet just show directly
+  if(!current){
+    _showScreen(target, targetId);
+    return;
+  }
+
+  // Prevent double-clicks during transition
+  if(_transitioning) return;
+  _transitioning = true;
+
+  // 1. Fade OUT current screen
+  current.classList.add('exiting');
+  current.addEventListener('animationend', function onOut(){
+    current.removeEventListener('animationend', onOut);
+    current.classList.remove('exiting','visible');
+    current.style.display = 'none';
+    current.style.opacity = '';
+
+    // 2. Fade IN target screen
+    _showScreen(target, targetId);
+    _transitioning = false;
+  }, {once:true});
+}
+
+function _showScreen(el, id){
+  // Apply correct layout class
+  const layout = SCREENS[id];
+  if(layout){
+    el.style.display = '';          // let CSS class control it
+    el.classList.add(layout);
+    el.classList.remove('entering','visible');
+    // force reflow so animation restarts
+    void el.offsetWidth;
+    el.classList.add('entering');
+    el.addEventListener('animationend', function onIn(){
+      el.removeEventListener('animationend', onIn);
+      el.classList.remove('entering');
+      el.classList.add('visible');
+    }, {once:true});
+  }
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════════════
+//  SOUND ENGINE  — Web Audio API, rich audio
+// ══════════════════════════════════════════════
+const SND = (() => {
+  let ctx=null, muted=false;
+  let master=null, reverb=null, comp=null;
+  let ambGain=null, humOsc=null, humGain=null;
+  let scramTimer=null;
+
+  // ── Bootstrap audio graph once ─────────────
+  function initCtx(){
+    if(ctx) return;
+    ctx = new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended') ctx.resume();
+
+    // Master compressor — prevents clipping, glues sounds together
+    comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18;
+    comp.knee.value = 10;
+    comp.ratio.value = 4;
+    comp.attack.value = 0.003;
+    comp.release.value = 0.18;
+    comp.connect(ctx.destination);
+
+    // Reverb convolver — adds space/depth to all sounds
+    reverb = ctx.createConvolver();
+    const len = ctx.sampleRate * 1.8;
+    const ir   = ctx.createBuffer(2, len, ctx.sampleRate);
+    for(let c=0;c<2;c++){
+      const d=ir.getChannelData(c);
+      for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len, 2.2);
+    }
+    reverb.buffer = ir;
+    const rvGain = ctx.createGain(); rvGain.gain.value = 0.18;
+    reverb.connect(rvGain); rvGain.connect(comp);
+
+    // Master gain
+    master = ctx.createGain(); master.gain.value = 1;
+    master.connect(comp);
+    master.connect(reverb);   // wet signal to reverb too
+  }
+
+  function toggle(){
+    initCtx();
+    muted=!muted;
+    master.gain.setTargetAtTime(muted?0:1, ctx.currentTime, .3);
+    if(ambGain) ambGain.gain.setTargetAtTime(muted?0:0.055, ctx.currentTime, .3);
+    if(humGain) humGain.gain.setTargetAtTime(muted?0:0.04,  ctx.currentTime, .3);
+    document.getElementById('mute-btn').textContent = muted?'🔇':'🔊';
+  }
+
+  // ── Helper: create a gain node routed to master ─
+  function mg(vol=0.2){ const g=ctx.createGain(); g.gain.value=vol; g.connect(master); return g; }
+
+  // ── Ambient reactor hum ─────────────────────
+  function ambStart(){
+    initCtx(); if(ambGain) return;
+    ambGain=ctx.createGain(); ambGain.gain.setValueAtTime(0,ctx.currentTime);
+    ambGain.connect(master);
+
+    // 60Hz fundamental
+    const o1=ctx.createOscillator(); o1.type='sine'; o1.frequency.value=60;
+    const g1=ctx.createGain(); g1.gain.value=0.38; o1.connect(g1).connect(ambGain); o1.start();
+
+    // 120Hz harmonic
+    const o2=ctx.createOscillator(); o2.type='triangle'; o2.frequency.value=120;
+    const g2=ctx.createGain(); g2.gain.value=0.12; o2.connect(g2).connect(ambGain); o2.start();
+
+    // 180Hz subtle 3rd harmonic
+    const o3=ctx.createOscillator(); o3.type='sine'; o3.frequency.value=180;
+    const g3=ctx.createGain(); g3.gain.value=0.05; o3.connect(g3).connect(ambGain); o3.start();
+
+    // LFO — slow breathing wobble on pitch
+    const lfo=ctx.createOscillator(); lfo.type='sine'; lfo.frequency.value=0.13;
+    const lg=ctx.createGain(); lg.gain.value=1.4; lfo.connect(lg).connect(o1.frequency); lfo.start();
+
+    // LFO2 — very slow volume swell
+    const lfo2=ctx.createOscillator(); lfo2.type='sine'; lfo2.frequency.value=0.07;
+    const lg2=ctx.createGain(); lg2.gain.value=0.008; lfo2.connect(lg2).connect(ambGain.gain); lfo2.start();
+
+    // Filtered noise (ventilation hiss)
+    const nb=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);
+    const nd=nb.getChannelData(0);
+    for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+    const ns=ctx.createBufferSource(); ns.buffer=nb; ns.loop=true;
+    const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=650; bp.Q.value=0.28;
+    const ng2=ctx.createGain(); ng2.gain.value=0.035; ns.connect(bp).connect(ng2).connect(ambGain); ns.start();
+
+    ambGain.gain.setTargetAtTime(muted?0:0.055, ctx.currentTime, 2.0);
+  }
+
+  function ambStop(){
+    if(!ambGain) return;
+    ambGain.gain.setTargetAtTime(0,ctx.currentTime,.8);
+    setTimeout(()=>{try{ambGain.disconnect()}catch(e){} ambGain=null;},1600);
+  }
+
+  // ── Reactor hum Phase 1 (pitch-tracked) ────
+  function humStart(){
+    initCtx(); if(humGain) return;
+    humGain=ctx.createGain(); humGain.gain.setValueAtTime(0,ctx.currentTime);
+    humGain.connect(master);
+    humOsc=ctx.createOscillator(); humOsc.type='sawtooth'; humOsc.frequency.value=80;
+    const lpf=ctx.createBiquadFilter(); lpf.type='lowpass'; lpf.frequency.value=340;
+    const lpf2=ctx.createBiquadFilter(); lpf2.type='peaking'; lpf2.frequency.value=160; lpf2.gain.value=6;
+    humOsc.connect(lpf).connect(lpf2).connect(humGain); humOsc.start();
+    humGain.gain.setTargetAtTime(muted?0:0.042,ctx.currentTime,.6);
+  }
+
+  function humPitch(tempC){
+    if(!humOsc||!humGain) return;
+    const t=Math.max(0,Math.min(1,(tempC-280)/360));
+    humOsc.frequency.setTargetAtTime(80+t*150,ctx.currentTime,.25);
+    humGain.gain.setTargetAtTime(muted?0:(0.042+t*.055),ctx.currentTime,.25);
+  }
+
+  function humStop(){
+    if(!humGain) return;
+    humGain.gain.setTargetAtTime(0,ctx.currentTime,.6);
+    setTimeout(()=>{try{humGain.disconnect()}catch(e){} humGain=null; humOsc=null;},1200);
+  }
+
+  // ── One-shot sounds ─────────────────────────
+
+  // UI click — short pitched blip
+  function click(f=800,d=.07,v=.12){
+    if(!ctx) return;
+    const g=mg(v);
+    const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=f;
+    const env=ctx.createGain();
+    env.gain.setValueAtTime(1,ctx.currentTime);
+    env.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);
+    o.connect(env).connect(g); o.start(); o.stop(ctx.currentTime+d+.02);
+  }
+
+  // Success — warm bell chord (sine + slight 2nd harmonic)
+  function success(){
+    if(!ctx) return;
+    [[523,0,.16],[659,.13,.13],[784,.26,.1],[1046,.4,.07]].forEach(([f,t,v])=>{
+      const g=mg(v);
+      // fundamental
+      const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=f;
+      const e=ctx.createGain();
+      e.gain.setValueAtTime(0,ctx.currentTime+t);
+      e.gain.linearRampToValueAtTime(1,ctx.currentTime+t+.025);
+      e.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.7);
+      o.connect(e).connect(g); o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.75);
+      // 2nd harmonic (softer, gives bell quality)
+      const o2=ctx.createOscillator(); o2.type='sine'; o2.frequency.value=f*2.01;
+      const e2=ctx.createGain();
+      e2.gain.setValueAtTime(0,ctx.currentTime+t);
+      e2.gain.linearRampToValueAtTime(.3,ctx.currentTime+t+.02);
+      e2.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.4);
+      o2.connect(e2).connect(g); o2.start(ctx.currentTime+t); o2.stop(ctx.currentTime+t+.45);
+    });
+  }
+
+  // Wrong — descending growl
+  function wrong(){
+    if(!ctx) return;
+    const g=mg(.14);
+    const o=ctx.createOscillator(); o.type='sawtooth';
+    o.frequency.setValueAtTime(280,ctx.currentTime);
+    o.frequency.linearRampToValueAtTime(65,ctx.currentTime+.4);
+    const e=ctx.createGain();
+    e.gain.setValueAtTime(.9,ctx.currentTime);
+    e.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.42);
+    const lpf=ctx.createBiquadFilter(); lpf.type='lowpass'; lpf.frequency.value=600;
+    o.connect(lpf).connect(e).connect(g); o.start(); o.stop(ctx.currentTime+.45);
+  }
+
+  // SCRAM — pulsing two-tone alarm with pitch modulation
+  function scram(){
+    if(scramTimer||!ctx) return;
+    let c=0;
+    scramTimer=setInterval(()=>{
+      if(++c>7){clearInterval(scramTimer);scramTimer=null;return;}
+      const g=mg(.15);
+      const o=ctx.createOscillator(); o.type='square';
+      o.frequency.setValueAtTime(880,ctx.currentTime);
+      o.frequency.setValueAtTime(660,ctx.currentTime+.14);
+      o.frequency.setValueAtTime(880,ctx.currentTime+.28);
+      const e=ctx.createGain();
+      e.gain.setValueAtTime(.8,ctx.currentTime);
+      e.gain.setValueAtTime(.8,ctx.currentTime+.27);
+      e.gain.setValueAtTime(0,ctx.currentTime+.28);
+      const lpf=ctx.createBiquadFilter(); lpf.type='lowpass'; lpf.frequency.value=2200;
+      o.connect(lpf).connect(e).connect(g); o.start(); o.stop(ctx.currentTime+.3);
+    },310);
+  }
+
+  // Denied — triple low buzz
+  function denied(){
+    if(!ctx) return;
+    [0,.13,.26].forEach(t=>{
+      const g=mg(.12);
+      const o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=185;
+      const e=ctx.createGain();
+      e.gain.setValueAtTime(.8,ctx.currentTime+t);
+      e.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.14);
+      const lpf=ctx.createBiquadFilter(); lpf.type='lowpass'; lpf.frequency.value=500;
+      o.connect(lpf).connect(e).connect(g); o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.16);
+    });
+  }
+
+  // Whoosh — cinematic noise sweep (screen transition)
+  function whoosh(){
+    if(!ctx) return;
+    const len=Math.floor(ctx.sampleRate*.55);
+    const buf=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){
+      const d=buf.getChannelData(c);
+      for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+    }
+    const src=ctx.createBufferSource(); src.buffer=buf;
+    // Sweep filter down from 5kHz → 200Hz
+    const hpf=ctx.createBiquadFilter(); hpf.type='bandpass'; hpf.Q.value=0.5;
+    hpf.frequency.setValueAtTime(5000,ctx.currentTime);
+    hpf.frequency.exponentialRampToValueAtTime(200,ctx.currentTime+.55);
+    const e=ctx.createGain();
+    e.gain.setValueAtTime(0,ctx.currentTime);
+    e.gain.linearRampToValueAtTime(.22,ctx.currentTime+.06);
+    e.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.55);
+    src.connect(hpf).connect(e).connect(master); src.start(); src.stop(ctx.currentTime+.6);
+  }
+
+  // Boom — cinematic sub hit (world removal)
+  function boom(){
+    if(!ctx) return;
+    // Sub oscillator thud
+    const g=mg(.5);
+    const o=ctx.createOscillator(); o.type='sine';
+    o.frequency.setValueAtTime(90,ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(20,ctx.currentTime+1.0);
+    const e=ctx.createGain();
+    e.gain.setValueAtTime(1,ctx.currentTime);
+    e.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.4);
+    o.connect(e).connect(g); o.start(); o.stop(ctx.currentTime+1.5);
+    // Transient click on top
+    const g2=mg(.25);
+    const nb=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.08),ctx.sampleRate);
+    const nd=nb.getChannelData(0);
+    for(let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,1.5);
+    const ns=ctx.createBufferSource(); ns.buffer=nb;
+    ns.connect(g2); ns.start();
+  }
+
+  // Power-up — bright ascending chord (world restore)
+  function powerUp(){
+    if(!ctx) return;
+    [130,196,262,330,392,523].forEach((f,i)=>{
+      const g=mg(.09);
+      const o=ctx.createOscillator(); o.type='triangle'; o.frequency.value=f;
+      const t=ctx.currentTime+i*.065;
+      const e=ctx.createGain();
+      e.gain.setValueAtTime(0,t);
+      e.gain.linearRampToValueAtTime(1,t+.04);
+      e.gain.exponentialRampToValueAtTime(.001,t+.75);
+      o.connect(e).connect(g); o.start(t); o.stop(t+.8);
+    });
+  }
+
+  // Reveal — cinematic rising sweep for results
+  function reveal(){
+    if(!ctx) return;
+    // Slow sine sweep
+    const g=mg(.14);
+    const o=ctx.createOscillator(); o.type='sine';
+    o.frequency.setValueAtTime(110,ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(880,ctx.currentTime+1.4);
+    const e=ctx.createGain();
+    e.gain.setValueAtTime(0,ctx.currentTime);
+    e.gain.linearRampToValueAtTime(1,ctx.currentTime+.35);
+    e.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.6);
+    o.connect(e).connect(g); o.start(); o.stop(ctx.currentTime+1.7);
+    // Sparkle high notes
+    [1047,1319,1568].forEach((f,i)=>{
+      const g2=mg(.06);
+      const o2=ctx.createOscillator(); o2.type='sine'; o2.frequency.value=f;
+      const t=ctx.currentTime+.6+i*.18;
+      const e2=ctx.createGain();
+      e2.gain.setValueAtTime(0,t);
+      e2.gain.linearRampToValueAtTime(1,t+.03);
+      e2.gain.exponentialRampToValueAtTime(.001,t+.5);
+      o2.connect(e2).connect(g2); o2.start(t); o2.stop(t+.55);
+    });
+  }
+
+  // Phase complete — soft 3-note confirm
+  function phaseEnd(){
+    if(!ctx) return;
+    [[440,0,.13],[554,.16,.1],[659,.32,.08]].forEach(([f,t,v])=>{
+      const g=mg(v);
+      const o=ctx.createOscillator(); o.type='triangle'; o.frequency.value=f;
+      const e=ctx.createGain();
+      e.gain.setValueAtTime(0,ctx.currentTime+t);
+      e.gain.linearRampToValueAtTime(1,ctx.currentTime+t+.04);
+      e.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.6);
+      o.connect(e).connect(g); o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.65);
+    });
+  }
+
+  // Select fear card
+  function sel(){
+    if(!ctx) return;
+    const g=mg(.1);
+    const o=ctx.createOscillator(); o.type='sine';
+    o.frequency.setValueAtTime(360,ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(560,ctx.currentTime+.08);
+    const e=ctx.createGain();
+    e.gain.setValueAtTime(.8,ctx.currentTime);
+    e.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);
+    o.connect(e).connect(g); o.start(); o.stop(ctx.currentTime+.18);
+  }
+
+  // Deselect fear card
+  function desel(){
+    if(!ctx) return;
+    const g=mg(.08);
+    const o=ctx.createOscillator(); o.type='sine';
+    o.frequency.setValueAtTime(560,ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(280,ctx.currentTime+.08);
+    const e=ctx.createGain();
+    e.gain.setValueAtTime(.7,ctx.currentTime);
+    e.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.14);
+    o.connect(e).connect(g); o.start(); o.stop(ctx.currentTime+.16);
+  }
+
+  // Slider drag — subtle pitch-tracked tone
+  function slider(v){
+    if(!ctx) return;
+    click(180+v*500,.06,.04);
+  }
+
+  return{ toggle, initCtx,
+          ambStart, ambStop,
+          humStart, humStop, humPitch,
+          click, success, wrong, scram, denied,
+          whoosh, boom, powerUp, reveal, phaseEnd,
+          sel, desel, slider };
+})();
+
+// ══════════════════════════════════════════════
+//  QUIZ DATA
+// ══════════════════════════════════════════════
+const QD=[
+  {e:'🏥',n:'Cancer Radiation Therapy',   nuke:true,  f:'Yes! Radiation therapy uses nuclear science to destroy cancer cells, saving millions of lives annually.'},
+  {e:'💣',n:'Nuclear Warhead',             nuke:false, f:'This is a weapon — not energy. Power plants use completely different physics. Same element, entirely different purpose.'},
+  {e:'🛸',n:'Voyager Space Probe',         nuke:true,  f:'Voyager 1 & 2 are powered by RTGs — Radioisotope Thermoelectric Generators. Nuclear keeps them running 24 billion km away!'},
+  {e:'🌾',n:'Food Irradiation',            nuke:true,  f:'Gamma irradiation preserves food and eliminates bacteria worldwide — without making food radioactive.'},
+  {e:'☁️',n:'Nuclear Plant Steam Clouds',  nuke:false, f:"That's just water vapor — completely harmless. Nuclear plants release no smoke or CO₂. The 'scary clouds' are clean steam."},
+  {e:'💧',n:'Seawater Desalination',       nuke:true,  f:'Nuclear energy powers large-scale desalination plants, providing clean drinking water to millions in arid regions.'},
+];
+
+// ══════════════════════════════════════════════
+//  TIMELINE DATA
+// ══════════════════════════════════════════════
+const TL=[
+  {y:'1945',n:'The Bomb Era',c:'var(--danger)',
+   p:'The atomic bombs on Hiroshima and Nagasaki fused nuclear technology and mass destruction permanently in the public mind.',
+   l:'The world created the Nuclear Non-Proliferation Treaty (NPT). Civilian nuclear programs were built separately — deliberately — to show nuclear could serve humanity.',
+   s:'Power plant designs from the start included containment structures, multiple redundant cooling systems, and fail-safe shutdown mechanisms.'},
+  {y:'1979',n:'Three Mile Island',c:'var(--amber)',
+   p:'A partial meltdown in Pennsylvania triggered massive panic — but the containment systems worked exactly as designed.',
+   l:'Zero radiation-related deaths. The containment held. It exposed operator training weaknesses that needed fixing.',
+   s:'Led to complete overhaul of operator training, emergency protocols, and reactor design standards across the industry.'},
+  {y:'1986',n:'Chernobyl',c:'var(--amber)',
+   p:'A flawed Soviet RBMK design — with no containment dome — combined with disabled safety systems caused a steam explosion and graphite fire.',
+   l:'31 direct deaths; ~4,000 estimated cancer-related over decades. Terrible — yet far fewer than coal mining kills every year.',
+   s:'The RBMK design is obsolete everywhere. All modern Western reactors have multiple containment layers. This accident literally redesigned global nuclear safety standards.'},
+  {y:'2011',n:'Fukushima',c:'var(--amber)',
+   p:'A 9.0 earthquake and 15-meter tsunami knocked out cooling at Fukushima Daiichi. Three reactors melted down.',
+   l:'Zero deaths from radiation. The tsunami killed ~20,000. The evacuation itself caused more deaths than the nuclear accident.',
+   s:'New passive cooling designs require no electricity or pumps. Physics alone keeps them safe. Fukushima produced the Gen-IV reactor movement.'},
+  {y:'2024',n:'The Modern Era',c:'var(--green)',
+   p:'Climate change demands massive, reliable, zero-carbon energy. Renewables alone cannot provide 24/7 baseload power.',
+   l:"Nuclear has the best safety record of any energy source — statistically safer than solar per TWh. The data is unambiguous.",
+   s:'Gen-IV & SMR reactors use passive safety, molten-salt cooling, and modular design. Some designs make meltdown physically impossible by the laws of thermodynamics.'},
+];
+
+// ══════════════════════════════════════════════
+//  QUESTION ANSWER LOGIC
+// ══════════════════════════════════════════════
+function qa(pfx, q, val){
+  SND.initCtx();
+  const store = pfx==='pre' ? PRE : PST;
+  store[q]=val;
+  const yId=`${pfx}-${q}-y`, nId=`${pfx}-${q}-n`;
+  document.getElementById(yId).className='obtn'+(val==='y'?' y':'');
+  document.getElementById(nId).className='obtn'+(val==='n'?' n':'');
+  SND.click(val==='y'?470:720,.06,.13);
+}
+
+function score(obj){ return Object.values(obj).filter(v=>v==='y').length * 20; }
+
+function introEnter(){
+  SND.initCtx(); SND.whoosh();
+  const intro = document.getElementById('s-intro');
+  intro.style.transition = 'opacity .32s ease, transform .32s ease';
+  intro.style.opacity = '0';
+  intro.style.transform = 'translateY(-14px)';
+  intro.style.pointerEvents = 'none';
+  setTimeout(()=>{
+    intro.style.display = 'none';
+    go('s-pretest');
+  }, 340);
+}
+
+function submitPre(){
+  SND.initCtx();
+  if(Object.keys(PRE).length<5){ SND.denied(); alert('Please answer all 5 questions!'); return; }
+  const s=score(PRE);
+  document.getElementById('nav-fear').textContent=`FEAR: ${s}%`;
+  SND.whoosh();
+  SND.ambStart();
+  go('s-fear');
+}
+
+// ══════════════════════════════════════════════
+//  FEAR TOGGLE
+// ══════════════════════════════════════════════
+function tf(f){
+  SND.initCtx();
+  const c=document.getElementById('fc-'+f);
+  const was=fears.includes(f);
+  if(was){ fears=fears.filter(x=>x!==f); c.classList.remove('sel'); SND.desel(); }
+  else   { fears.push(f); c.classList.add('sel'); SND.sel(); }
+}
+
+function startJourney(){
+  SND.initCtx();
+  SND.whoosh();
+  SND.phaseEnd();
+  document.getElementById('nav').classList.add('on');
+  gp(1);
+}
+
+// ══════════════════════════════════════════════
+//  PHASE NAVIGATION
+// ══════════════════════════════════════════════
+function gp(n){
+  SND.initCtx();
+  if(n>phase && phase>0) SND.phaseEnd();
+  SND.whoosh();
+  phase=n;
+  const ids=['s-p1','s-p2','s-p3','s-p4','s-p5'];
+  go(ids[n-1]);
+  // dots
+  for(let i=1;i<=5;i++){
+    const d=document.getElementById('d'+i);
+    d.className='dot'+(i<n?' done':i===n?' active':'');
+  }
+  // phase-specific init
+  if(n===1){ setTimeout(()=>SND.humStart(),500); }
+  else      { SND.humStop(); }
+  if(n===4) initQuiz();
+  if(n===5) initTL();
+  // fear-specific cards
+  if(n===1 && fears.includes('explosion'))
+    document.getElementById('fc-expl-cards').style.display='grid';
+  if(n===2 && fears.includes('env'))
+    document.getElementById('fc-env-cards').style.display='grid';
+}
+
+function goPost(){
+  SND.initCtx();
+  SND.whoosh(); SND.humStop();
+  document.getElementById('nav').classList.remove('on');
+  go('s-post');
+}
+
+// ══════════════════════════════════════════════
+//  SIMULATOR
+// ══════════════════════════════════════════════
+let lastScram=false;
+function updSim(){
+  SND.initCtx();
+  const rod=+document.getElementById('rod').value;
+  const coo=+document.getElementById('cool').value;
+  document.getElementById('rodv').textContent=rod+'%';
+  document.getElementById('coolv').textContent=coo+'%';
+  SND.slider(rod/100);
+  const temp=280+(100-rod)*4+(100-coo)*3;
+  const pct=Math.min(100,(temp-200)/8);
+  const bar=document.getElementById('tbar');
+  bar.style.width=pct+'%';
+  const warn=document.getElementById('swarn');
+  const smsg=document.getElementById('smsg');
+  const st=document.getElementById('sim-st');
+  if(temp>600){
+    bar.style.background='var(--danger)';
+    st.textContent='⚠ SCRAM ACTIVATED'; st.className='sim-st bad';
+    warn.classList.add('on'); smsg.classList.add('on');
+    if(!lastScram){ SND.scram(); lastScram=true; }
+    setTimeout(()=>{ bar.style.width='25%'; bar.style.background='var(--amber)'; lastScram=false; },1600);
+  } else if(temp>450){
+    bar.style.background='var(--amber)';
+    st.textContent='⚡ ELEVATED — MONITOR'; st.className='sim-st';
+    warn.classList.remove('on');
+  } else {
+    bar.style.background='var(--green)';
+    st.textContent='● STABLE'; st.className='sim-st';
+    warn.classList.remove('on');
+  }
+  document.getElementById('tempv').textContent=Math.round(temp)+'°C';
+  SND.humPitch(temp);
+}
+
+function tglSafe(){
+  SND.initCtx();
+  if(!safeOn) return;
+  safeOn=false;
+  const btn=document.getElementById('safebtn');
+  const eccs=document.getElementById('eccs');
+  btn.textContent='⚠ DISABLED — CLICK TO RESTORE'; btn.className='tgbtn off';
+  eccs.textContent='OFFLINE'; eccs.style.color='var(--danger)';
+  SND.denied();
+  setTimeout(()=>SND.scram(),350);
+  const warn=document.getElementById('swarn');
+  const smsg=document.getElementById('smsg');
+  setTimeout(()=>{
+    warn.textContent='⚠ BACKUP SAFETY PROTOCOL ACTIVATED — Passive cooling engaged automatically. You cannot fully disable all safety layers. The reactor is returning to safe operation.';
+    warn.classList.add('on'); smsg.classList.add('on');
+    setTimeout(()=>{
+      safeOn=true;
+      btn.textContent='● ACTIVE — CLICK TO DISABLE'; btn.className='tgbtn';
+      eccs.textContent='ONLINE'; eccs.style.color='var(--green)';
+    },2800);
+  },1400);
+}
+
+// ══════════════════════════════════════════════
+//  WORLD WITHOUT NUCLEAR
+// ══════════════════════════════════════════════
+function rmNuclear(){
+  SND.initCtx();
+  worldGone=true;
+  SND.boom(); setTimeout(()=>SND.ambStop(),200);
+  document.getElementById('we').classList.add('dark');
+  document.getElementById('we').textContent='🏚️ ⚠️ 🏭 🌑 ⚠️ 🏗️ ❌ 🏚️ ⚠️ 🌑';
+  document.getElementById('wcap').textContent='Without nuclear: millions lose power, hospital cancer treatments stop, CO₂ rises by 2 billion tons/year as coal fills the gap. Space exploration stalls.';
+  set('sv1','0',true); set('sv2','+2B',true); set('sv3','0',true);
+  document.getElementById('rembtn').style.display='none';
+  document.getElementById('resbtn').classList.add('on');
+}
+function rstNuclear(){
+  SND.initCtx();
+  worldGone=false;
+  SND.powerUp(); setTimeout(()=>SND.ambStart(),300);
+  document.getElementById('we').classList.remove('dark');
+  document.getElementById('we').textContent='🏥 💡 🏭 🚀 🌊 🏗️ ⚡ 🏥 💡 🌏';
+  document.getElementById('wcap').textContent='Right now: 440 nuclear reactors power ~10% of global electricity. Hospitals use nuclear medicine daily. Satellites run on nuclear power.';
+  set('sv1','440',false); set('sv2','2,000',false); set('sv3','40M+',false);
+  document.getElementById('rembtn').style.display='inline-block';
+  document.getElementById('resbtn').classList.remove('on');
+}
+function set(id,v,bad){
+  const el=document.getElementById(id);
+  el.textContent=v; el.className='sval'+(bad?' bad':'');
+}
+
+// ══════════════════════════════════════════════
+//  COMPARISON SLIDER
+// ══════════════════════════════════════════════
+let lastCSlider=50;
+function updCmp(v){
+  SND.initCtx();
+  v=+v;
+  if(Math.abs(v-lastCSlider)>=3){ SND.slider(v/100); lastCSlider=v; }
+  const nc=v/100, co=1-nc;
+  const deaths=+(co*24.6+nc*0.07).toFixed(2);
+  const co2=Math.round(co*820+nc*4);
+  const land=+(co*17.5+nc*0.3).toFixed(1);
+  document.getElementById('mv1').textContent=deaths;
+  document.getElementById('mv2').textContent=co2;
+  document.getElementById('mv3').textContent=land;
+  document.getElementById('mb1').style.width=Math.min(100,deaths/24.6*100)+'%';
+  document.getElementById('mb2').style.width=Math.min(100,co2/820*100)+'%';
+  document.getElementById('mb3').style.width=Math.min(100,land/17.5*100)+'%';
+  document.getElementById('clbl').textContent=`${Math.round(co*100)}% Coal / ${Math.round(nc*100)}% Nuclear`;
+  const verd=document.getElementById('cverd');
+  if(v>=80){
+    verd.style.display='block';
+    verd.textContent=`At ${v}% nuclear: ${deaths} deaths/TWh vs. 24.6 for pure coal. Nuclear is statistically the safest major energy source on Earth.`;
+  } else if(v<=20){
+    verd.style.display='block';
+    verd.textContent=`At ${v}% nuclear: coal is doing the work — releasing ${co2}g CO₂/kWh and causing ${deaths} deaths/TWh. Coal kills 350× more people than nuclear per unit of energy.`;
+  } else {
+    verd.style.display='none';
+  }
+}
+updCmp(50);
+
+// ══════════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════════
+function initQuiz(){ if(qDone) return; qi=0; qs=0; renderQ(); }
+
+function renderQ(){
+  const prog=document.getElementById('qprog');
+  prog.innerHTML=QD.map((_,i)=>`<div class="qstep ${i<qi?'done':i===qi?'active':''}"></div>`).join('');
+  if(qi>=QD.length){
+    document.getElementById('qcard').innerHTML=`
+      <div style="padding:16px">
+        <div style="font-size:64px;margin-bottom:16px">🎯</div>
+        <div style="font-family:'Orbitron',monospace;font-size:30px;font-weight:900;color:var(--nuclear);margin-bottom:10px">${qs}/${QD.length}</div>
+        <div style="font-size:19px;color:var(--text-bright);margin-bottom:16px">
+          ${qs>=5?'Excellent! Your nuclear knowledge is solid.':qs>=3?"Good progress! You're breaking old assumptions.":'Keep exploring — every corrected misconception is progress.'}
+        </div>
+        <div style="font-size:14px;color:var(--text-dim)">Nuclear science is far broader than weapons. It powers medicine, space, and clean energy every single day.</div>
+      </div>`;
+    qDone=true;
+    document.getElementById('p4btns').style.display='flex';
+    return;
+  }
+  const it=QD[qi];
+  document.getElementById('qcard').innerHTML=`
+    <span class="qimg">${it.e}</span>
+    <div class="qqst">Is "${it.n}" related to nuclear technology?</div>
+    <div class="qopts">
+      <button class="qopt" id="qy" onclick="ansQ(true)">☢️ YES — Nuclear</button>
+      <button class="qopt" id="qn" onclick="ansQ(false)">❌ NOT Nuclear</button>
+    </div>
+    <div class="qfact" id="qf">${it.f}</div>
+    <button class="qnxt" id="qnxt" onclick="nxtQ()">${qi<QD.length-1?'NEXT →':'SEE SCORE →'}</button>`;
+}
+
+function ansQ(ans){
+  SND.initCtx();
+  const it=QD[qi];
+  const ok=ans===it.nuke;
+  if(ok) qs++;
+  ok?SND.success():SND.wrong();
+  document.getElementById('qy').disabled=true;
+  document.getElementById('qn').disabled=true;
+  document.getElementById('qy').className='qopt'+(it.nuke?' ok':' no');
+  document.getElementById('qn').className='qopt'+(!it.nuke?' ok':(ans===false?' no':''));
+  document.getElementById('qf').classList.add('on');
+  document.getElementById('qnxt').classList.add('on');
+}
+
+function nxtQ(){ SND.click(900,.04,.09); qi++; renderQ(); }
+
+// ══════════════════════════════════════════════
+//  TIMELINE
+// ══════════════════════════════════════════════
+function initTL(){
+  document.getElementById('tl').innerHTML=TL.map((it,i)=>`
+    <div class="tli" id="tl${i}" onclick="togTL(${i})">
+      <div class="tldot"></div>
+      <div class="tlhdr">
+        <div><div class="tly" style="color:${it.c}">${it.y}</div><div class="tln">${it.n}</div></div>
+        <div class="tla">▶</div>
+      </div>
+      <div class="tlbody">
+        <div class="tlst"><div class="tlst-ttl">⚠ What Happened</div><p>${it.p}</p></div>
+        <div class="tlst"><div class="tlst-ttl">📚 What We Learned</div><p>${it.l}</p></div>
+        <div class="tlst"><div class="tlst-ttl">🛡 Safety Evolution</div><p>${it.s}</p></div>
+      </div>
+    </div>`).join('');
+}
+
+function togTL(i){
+  SND.initCtx();
+  SND.click(640,.09,.1);
+  document.getElementById('tl'+i).classList.toggle('open');
+}
+
+// ══════════════════════════════════════════════
+//  RESULTS
+// ══════════════════════════════════════════════
+function showRes(){
+  SND.initCtx();
+  if(Object.keys(PST).length<5){ SND.denied(); alert('Please answer all 5 questions!'); return; }
+  const before=score(PRE), after=score(PST), drop=before-after;
+  document.getElementById('rbefore').textContent=before+'%';
+  document.getElementById('rafter').textContent=after+'%';
+  const msgs={
+    big:`Remarkable. Your fear dropped by ${drop} points. You didn't just read facts — you experienced them. This is what real understanding feels like.`,
+    med:`Good progress. A ${drop}-point drop shows knowledge is working. Fear built over years takes time to dismantle — you've started.`,
+    small:`A small shift — ${drop} points. Changing beliefs shaped by media and culture is hard. The data is here whenever you're ready.`,
+    zero:`Your score didn't change — and that's okay. Some things take longer to process. The information you encountered will work in your mind over time.`,
+    up:`Your score shifted differently — that's valid. Science welcomes skepticism. Keep questioning, keep exploring.`,
+  };
+  document.getElementById('rmsg').textContent =
+    drop>=40?msgs.big : drop>=20?msgs.med : drop>0?msgs.small : drop===0?msgs.zero : msgs.up;
+  const disc=[
+    {i:'🛡',t:'A nuclear reactor cannot explode like a bomb — the physics are fundamentally different.'},
+    {i:'📊',t:'Nuclear kills fewer people per TWh than any other major energy source, including solar.'},
+    {i:'🏥',t:'Nuclear technology saves millions of lives through cancer treatment, food safety, and clean water.'},
+    {i:'♻️',t:'Nuclear waste is solid, small in volume, and sealed in secure containers — not released into the environment.'},
+    {i:'🌍',t:'Nuclear produces ~4g CO₂/kWh vs. 820g for coal — one of our strongest climate tools.'},
+  ];
+  document.getElementById('disc').innerHTML=disc.map(d=>`<div class="di"><span>${d.i}</span><span>${d.t}</span></div>`).join('');
+  SND.whoosh();
+  setTimeout(()=>SND.reveal(),380);
+  SND.humStop(); SND.ambStop();
+  document.getElementById('nav').classList.remove('on');
+  go('s-res');
+}
+
+// ══════════════════════════════════════════════
+//  RESTART
+// ══════════════════════════════════════════════
+function restart(){
+  SND.initCtx();
+  SND.whoosh();
+  SND.humStop(); SND.ambStop();
+  Object.keys(PRE).forEach(k=>delete PRE[k]);
+  Object.keys(PST).forEach(k=>delete PST[k]);
+  fears=[]; phase=0; safeOn=true; worldGone=false;
+  qi=0; qs=0; qDone=false;
+  document.querySelectorAll('.fcard').forEach(c=>c.classList.remove('sel'));
+  // reset sim
+  document.getElementById('rod').value=75;
+  document.getElementById('cool').value=85;
+  document.getElementById('swarn').classList.remove('on');
+  document.getElementById('smsg').classList.remove('on');
+  document.getElementById('sim-st').textContent='● STABLE';
+  document.getElementById('sim-st').className='sim-st';
+  document.getElementById('tbar').style.width='28%';
+  document.getElementById('tbar').style.background='var(--green)';
+  document.getElementById('tempv').textContent='287°C';
+  // reset world
+  if(worldGone) rstNuclear();
+  document.getElementById('nav').classList.remove('on');
+
+  // Hide all S screens
+  Object.keys(SCREENS).forEach(sid=>{
+    const el=document.getElementById(sid);
+    if(!el) return;
+    el.classList.remove('flex','phase','visible','entering','exiting');
+    el.style.display='none';
+    el.style.opacity='';
+  });
+
+  // Restore intro
+  const intro=document.getElementById('s-intro');
+  intro.style.display='';
+  intro.style.opacity='0';
+  intro.style.transform='translateY(20px)';
+  intro.style.transition='opacity .5s ease, transform .5s ease';
+  intro.style.pointerEvents='auto';
+  setTimeout(()=>{
+    intro.style.opacity='1';
+    intro.style.transform='translateY(0)';
+  },30);
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
