@@ -7,16 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --black:#060608; --deep:#0a0c12; --panel:#0f1219;
-  --border:#1e2535; --border-glow:#2a3550;
-  --text:#c8d4e8; --text-dim:#5a6a85; --text-bright:#e8f0ff;
+  --black:#0d0e10; --deep:#060d1a; --panel:#0b1525;
+  --border:#1a2d4a; --border-glow:#2a4570;
+  --text:#d0dff5; --text-dim:#8aa5cc; --text-bright:#eef4ff;
   --danger:#ff3c3c; --amber:#f5a623;
   --green:#00e5a0; --green-dim:#005a3e;
   --blue:#4a9eff; --nuclear:#d4ff00;
 }
+* { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.fcard, .qopt, .btn-p, .btn-n, .btn-b, .obtn { -webkit-tap-highlight-color: transparent; }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Rajdhani',sans-serif;background:var(--black);color:var(--text);min-height:100vh;overflow-x:hidden}
+body{font-family:'Rajdhani',sans-serif;background:linear-gradient(160deg,#16171a 0%,#0d0e10 45%,#0a0b0c 100%);color:var(--text);min-height:100vh;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.07) 2px,rgba(0,0,0,.07) 4px);pointer-events:none;z-index:9999}
 
 /* ── SCREEN SYSTEM ─────────────────────────────── */
@@ -65,33 +67,49 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 
 /* ── INTRO ──────────────────────────────────────── */
 #s-intro{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;position:relative;overflow:hidden}
+
+/* Pulsing rings */
 .rbg{position:absolute;border-radius:50%;border:1px solid rgba(212,255,0,.06);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse-r 4s ease-in-out infinite}
 .rbg:nth-child(1){width:800px;height:800px}
 .rbg:nth-child(2){width:580px;height:580px;animation-delay:.5s;border-color:rgba(212,255,0,.1)}
 .rbg:nth-child(3){width:380px;height:380px;animation-delay:1s;border-color:rgba(212,255,0,.16)}
 .rbg:nth-child(4){width:220px;height:220px;animation-delay:1.5s;border-color:rgba(212,255,0,.25)}
 @keyframes pulse-r{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.04);opacity:1}}
+
+/* Nuclear atom orbits */
+.atom-wrap{position:absolute;top:50%;left:50%;width:0;height:0;z-index:2}
+.orbit{position:absolute;border-radius:50%;border:1px solid rgba(212,255,0,.18);transform-origin:center center}
+.orbit-1{width:340px;height:130px;margin-left:-170px;margin-top:-65px;animation:orb1 4s linear infinite}
+.orbit-2{width:340px;height:130px;margin-left:-170px;margin-top:-65px;animation:orb2 6s linear infinite}
+.orbit-3{width:340px;height:130px;margin-left:-170px;margin-top:-65px;animation:orb3 8s linear infinite}
+@keyframes orb1{from{transform:rotateX(75deg) rotateZ(0deg)}  to{transform:rotateX(75deg) rotateZ(360deg)}}
+@keyframes orb2{from{transform:rotateX(75deg) rotateZ(60deg)} to{transform:rotateX(75deg) rotateZ(420deg)}}
+@keyframes orb3{from{transform:rotateX(75deg) rotateZ(120deg)}to{transform:rotateX(75deg) rotateZ(480deg)}}
+.electron{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--nuclear);box-shadow:0 0 10px var(--nuclear),0 0 20px rgba(212,255,0,.5);top:50%;left:100%;margin-top:-4px;margin-left:-4px}
+.nucleus{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff 0%,var(--nuclear) 40%,rgba(212,255,0,.2) 100%);box-shadow:0 0 20px var(--nuclear),0 0 40px rgba(212,255,0,.4);top:50%;left:50%;margin-top:-11px;margin-left:-11px;animation:nuc-pulse 2s ease-in-out infinite}
+@keyframes nuc-pulse{0%,100%{transform:scale(1);box-shadow:0 0 20px var(--nuclear),0 0 40px rgba(212,255,0,.4)}50%{transform:scale(1.2);box-shadow:0 0 30px var(--nuclear),0 0 60px rgba(212,255,0,.6)}}
+
 .ic{position:relative;z-index:10;text-align:center;padding:40px}
 .hi{font-size:80px;display:block;animation:spin-s 20s linear infinite}
 @keyframes spin-s{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .i-title{font-family:'Orbitron',monospace;font-size:clamp(40px,8vw,88px);font-weight:900;color:var(--nuclear);text-shadow:0 0 40px rgba(212,255,0,.5);line-height:1}
-.i-sub{font-family:'Orbitron',monospace;font-size:clamp(13px,2.5vw,20px);color:var(--danger);letter-spacing:.35em;margin:6px 0 28px;text-transform:uppercase}
-.i-desc{font-size:19px;color:var(--text-dim);max-width:580px;margin:0 auto 50px;line-height:1.65;font-weight:300}
+.i-sub{font-family:'Orbitron',monospace;font-size:clamp(14px,2.5vw,22px);color:var(--danger);letter-spacing:.35em;margin:6px 0 28px;text-transform:uppercase}
+.i-desc{font-size:20px;color:var(--text);max-width:600px;margin:0 auto 50px;line-height:1.75;font-weight:400}
 
 /* ── BUTTONS ─────────────────────────────────────── */
-.btn-p,.btn-n,.btn-b{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:.18em;padding:16px 44px;background:transparent;cursor:pointer;transition:all .25s;text-transform:uppercase;clip-path:polygon(9px 0%,100% 0%,calc(100% - 9px) 100%,0% 100%)}
-.btn-p{border:2px solid var(--nuclear);color:var(--nuclear)}
+.btn-p,.btn-n,.btn-b{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:.18em;padding:18px 50px;background:transparent;cursor:pointer;transition:all .25s;text-transform:uppercase;clip-path:polygon(9px 0%,100% 0%,calc(100% - 9px) 100%,0% 100%)}
+.btn-p{border:2px solid var(--nuclear);color:var(--nuclear);font-size:16px;padding:20px 60px}
 .btn-p:hover{background:var(--nuclear);color:var(--black)}
 .btn-n{border:1px solid var(--nuclear);color:var(--nuclear)}
 .btn-n:hover{background:var(--nuclear);color:var(--black)}
-.btn-b{border:1px solid var(--border-glow);color:var(--text-dim)}
-.btn-b:hover{border-color:var(--text);color:var(--text)}
+.btn-b{border:1px solid var(--border-glow);color:var(--text)}
+.btn-b:hover{border-color:var(--text);color:var(--text-bright)}
 
 /* ── LABEL / TITLE / DESC ────────────────────────── */
-.lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.4em;color:var(--danger);text-transform:uppercase;margin-bottom:10px}
-.ttl{font-family:'Orbitron',monospace;font-size:clamp(26px,4.5vw,50px);font-weight:700;color:var(--text-bright);margin-bottom:12px}
+.lbl{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.4em;color:var(--danger);text-transform:uppercase;margin-bottom:10px}
+.ttl{font-family:'Orbitron',monospace;font-size:clamp(28px,4.5vw,52px);font-weight:700;color:var(--text-bright);margin-bottom:14px}
 .ttl span{color:var(--nuclear)}
-.dsc{font-size:17px;color:var(--text-dim);max-width:520px;line-height:1.6;margin-bottom:0}
+.dsc{font-size:18px;color:var(--text);max-width:540px;line-height:1.7;margin-bottom:0}
 
 /* ── NAV BAR ─────────────────────────────────────── */
 #nav{position:fixed;top:0;left:0;right:0;background:rgba(6,6,8,.96);border-bottom:1px solid var(--border);padding:11px 28px;display:none;align-items:center;gap:18px;z-index:1000;backdrop-filter:blur(10px)}
@@ -108,7 +126,7 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 .qcard{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--danger);padding:22px;margin-bottom:14px}
 .qt{font-size:17px;color:var(--text-bright);margin-bottom:14px;font-weight:500}
 .orow{display:flex;gap:10px}
-.obtn{flex:1;padding:12px;background:transparent;border:1px solid var(--border-glow);color:var(--text-dim);cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;transition:all .2s}
+.obtn{flex:1;padding:12px;background:transparent;border:1px solid var(--border-glow);color:var(--text);cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;transition:all .2s}
 .obtn:hover{border-color:var(--blue);color:var(--blue)}
 .obtn.y{background:rgba(255,60,60,.1);border-color:var(--danger);color:var(--danger)}
 .obtn.n{background:rgba(0,229,160,.1);border-color:var(--green);color:var(--green)}
@@ -116,8 +134,9 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 /* ── FEAR GRID ───────────────────────────────────── */
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:780px;width:100%;margin:36px 0}
 .fcard{background:var(--panel);border:1px solid var(--border);padding:28px 18px;text-align:center;cursor:pointer;transition:all .3s}
-.fcard:hover{border-color:var(--danger);transform:translateY(-3px)}
+.fcard:hover:not(.sel){border-color:var(--danger);transform:translateY(-3px)}
 .fcard.sel{border-color:var(--danger);background:rgba(255,60,60,.08)}
+.fcard.sel:hover{transform:translateY(-3px)}
 .fi{font-size:44px;margin-bottom:10px;display:block}
 .fl{font-size:15px;font-weight:600;color:var(--text-bright)}
 
@@ -133,7 +152,7 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 .sim-st{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:5px 14px;background:rgba(0,229,160,.1);border:1px solid var(--green);color:var(--green);transition:all .3s}
 .sim-st.bad{background:rgba(255,60,60,.1);border-color:var(--danger);color:var(--danger)}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:26px}
-.cg label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--text-dim);margin-bottom:9px;text-transform:uppercase}
+.cg label{display:block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--text);margin-bottom:9px;text-transform:uppercase}
 .cslide{width:100%;-webkit-appearance:none;height:5px;background:var(--border-glow);outline:none}
 .cslide::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;background:var(--nuclear);cursor:pointer;border:2px solid var(--black);box-shadow:0 0 8px rgba(212,255,0,.5)}
 .sv{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--nuclear);margin-top:7px}
@@ -152,7 +171,7 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 @keyframes flk{0%,100%{opacity:1}50%{opacity:.6}}
 .srow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
 .sbox{background:var(--deep);border:1px solid var(--border);padding:18px;text-align:center}
-.slbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--text-dim);text-transform:uppercase;margin-bottom:7px}
+.slbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--text);text-transform:uppercase;margin-bottom:7px}
 .sval{font-family:'Orbitron',monospace;font-size:26px;font-weight:700;color:var(--green);transition:all .4s}
 .sval.bad{color:var(--danger);animation:pop .4s ease}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
@@ -164,18 +183,18 @@ body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradi
 
 /* ── COMPARE ─────────────────────────────────────── */
 .cmpbox{background:var(--panel);border:1px solid var(--border);padding:36px}
-.cmp-labels{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim);text-transform:uppercase;margin-bottom:10px}
+.cmp-labels{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text);text-transform:uppercase;margin-bottom:10px}
 .cmp-labels span:last-child{color:var(--nuclear)}
 input[type=range]#cslider{width:100%;-webkit-appearance:none;height:7px;background:linear-gradient(to right,#555,var(--nuclear));outline:none;cursor:pointer}
 input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;background:var(--black);border:3px solid var(--nuclear);cursor:pointer;box-shadow:0 0 12px rgba(212,255,0,.5)}
 .mdata{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
 .mbox{background:var(--deep);border:1px solid var(--border);padding:18px}
-.mn{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--text-dim);text-transform:uppercase;margin-bottom:10px}
+.mn{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--text);text-transform:uppercase;margin-bottom:10px}
 .mbar{height:7px;background:var(--border);margin-bottom:7px}
 .mfill{height:100%;background:var(--danger);transition:width .45s ease}
 .mfill.g{background:var(--nuclear)}
 .mv{font-family:'Orbitron',monospace;font-size:20px;font-weight:700;color:var(--text-bright)}
-.mu{font-size:11px;color:var(--text-dim);font-family:'IBM Plex Mono',monospace}
+.mu{font-size:12px;color:var(--text);font-family:'IBM Plex Mono',monospace}
 .cverd{margin-top:20px;padding:18px;background:rgba(212,255,0,.05);border:1px solid rgba(212,255,0,.15);font-size:15px;color:var(--nuclear);display:none}
 
 /* ── QUIZ ────────────────────────────────────────── */
@@ -186,7 +205,7 @@ input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26
 .qimg{font-size:76px;margin-bottom:16px;display:block}
 .qqst{font-size:21px;color:var(--text-bright);margin-bottom:26px;font-weight:600}
 .qopts{display:flex;gap:14px;justify-content:center}
-.qopt{padding:14px 36px;background:transparent;border:1px solid var(--border-glow);color:var(--text-dim);cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;transition:all .2s;text-transform:uppercase}
+.qopt{padding:14px 36px;background:transparent;border:1px solid var(--border-glow);color:var(--text);cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;transition:all .2s;text-transform:uppercase}
 .qopt:hover{border-color:var(--nuclear);color:var(--nuclear)}
 .qopt.ok{background:rgba(0,229,160,.1);border-color:var(--green);color:var(--green)}
 .qopt.no{background:rgba(255,60,60,.1);border-color:var(--danger);color:var(--danger)}
@@ -235,6 +254,16 @@ input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26
 .di span:first-child{font-size:22px;flex-shrink:0}
 .di span:last-child{font-size:14px;color:var(--text);line-height:1.5}
 
+/* ── CITATIONS ───────────────────────────────────── */
+.src{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--nuclear);background:rgba(212,255,0,.08);border:1px solid rgba(212,255,0,.25);border-radius:3px;padding:1px 5px;margin-left:4px;cursor:pointer;vertical-align:super;line-height:1;transition:background .2s;text-decoration:none}
+.src:hover{background:rgba(212,255,0,.25);color:var(--nuclear)}
+.refs-section{margin-top:28px;padding:22px;background:var(--panel);border:1px solid var(--border)}
+.refs-title{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--text-dim);text-transform:uppercase;margin-bottom:14px}
+.ref-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text)}
+.ref-item:last-child{border-bottom:none}
+.ref-num{font-family:'IBM Plex Mono',monospace;color:var(--nuclear);flex-shrink:0;font-size:11px;padding-top:2px}
+.ref-item a{color:var(--blue);text-decoration:none}.ref-item a:hover{text-decoration:underline}
+
 /* ── MUTE BTN ────────────────────────────────────── */
 #mute-btn{position:fixed;bottom:20px;right:20px;z-index:10000;background:rgba(15,18,25,.92);border:1px solid var(--border-glow);color:var(--nuclear);font-size:20px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:all .2s;box-shadow:0 0 10px rgba(212,255,0,.15);display:flex;align-items:center;justify-content:center}
 #mute-btn:hover{box-shadow:0 0 18px rgba(212,255,0,.4);border-color:var(--nuclear)}
@@ -255,11 +284,17 @@ input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26
 <!-- ══════════════════ INTRO ══════════════════ -->
 <div id="s-intro">
   <div class="rbg"></div><div class="rbg"></div><div class="rbg"></div><div class="rbg"></div>
+  <div class="atom-wrap">
+    <div class="orbit orbit-1"><div class="electron"></div></div>
+    <div class="orbit orbit-2"><div class="electron"></div></div>
+    <div class="orbit orbit-3"><div class="electron"></div></div>
+    <div class="nucleus"></div>
+  </div>
   <div class="ic">
     <span class="hi">☢️</span>
     <div class="i-title">NUCLEAR</div>
     <div class="i-sub">Energy</div>
-    <p class="i-desc">Fear comes from misunderstanding — not from knowledge.<br>Before we explain anything, we want to know <em>you</em>.</p>
+    <p class="i-desc">5 interactive experiences. One goal: replace myths with facts.</p>
     <button class="btn-p" onclick="introEnter()">ENTER THE FACILITY</button>
   </div>
 </div>
@@ -329,11 +364,17 @@ input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26
         <div class="cg"><label>Safety Systems</label><button class="tgbtn" id="safebtn" onclick="tglSafe()">● ACTIVE — CLICK TO DISABLE</button><div style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-dim)">Emergency Core Cooling: <span id="eccs" style="color:var(--green)">ONLINE</span></div></div>
       </div>
       <div class="warnbox" id="swarn">⚠ SCRAM INITIATED — Emergency control rods deployed automatically. Core temperature returning to safe range. You cannot override this.</div>
-      <div class="safemsg" id="smsg">✓ Notice: even when you pushed the limits, the reactor protected itself. Modern plants have passive safety systems that work without human action or electricity. This is why a nuclear plant cannot explode like a bomb.</div>
+      <div class="safemsg" id="smsg">✓ Notice: even when you pushed the limits, the reactor protected itself. Modern plants have passive safety systems that work without human action or electricity. This is why a nuclear plant cannot explode like a bomb.<span class="src" title="World Nuclear Association — Safety of Nuclear Power Reactors">[1]</span></div>
     </div>
+    <!-- FEAR: explosion -->
     <div id="fc-expl-cards" class="igrid" style="display:none">
-      <div class="icard"><div class="ict">💥 Reactor vs. Bomb</div><p>A nuclear bomb requires 90%+ enriched uranium. Power plants use 3–5%. An explosion is physically impossible in a reactor.</p></div>
-      <div class="icard"><div class="ict">Chernobyl — The Real Story</div><p>Chernobyl was a steam explosion from a flawed Soviet design — not nuclear. Modern Gen-III+ reactors cannot replicate that failure.</p></div>
+      <div class="icard"><div class="ict">💥 Reactor vs. Bomb</div><p>A nuclear bomb requires 90%+ enriched uranium. Power plants use 3–5%. An explosion is physically impossible in a reactor.<span class="src" title="World Nuclear Association — Safety of Nuclear Power Reactors">[1]</span></p></div>
+      <div class="icard"><div class="ict">☁️ Chernobyl — The Real Story</div><p>Chernobyl was a steam explosion from a flawed Soviet design with no containment dome — not a nuclear blast. Modern Gen-III+ reactors cannot replicate that failure.<span class="src" title="IAEA — The Chernobyl Accident: Updating of INSAG-1">[2]</span></p></div>
+    </div>
+    <!-- FEAR: radiation -->
+    <div id="fc-rad-cards" class="igrid" style="display:none">
+      <div class="icard"><div class="ict">☢️ Radiation Is Everywhere</div><p>You receive ~3 mSv of natural background radiation per year — from soil, food, and space. A nuclear plant adds less than 0.01 mSv/yr to nearby residents.<span class="src" title="U.S. Nuclear Regulatory Commission — Doses in Our Daily Lives">[3]</span></p></div>
+      <div class="icard"><div class="ict">🏥 Radiation Saves Lives</div><p>Nuclear medicine uses controlled radiation to detect and treat cancer. Over 40 million nuclear medical procedures are performed globally each year.<span class="src" title="IAEA — Advances in Nuclear Medicine">[4]</span></p></div>
     </div>
     <div class="pnav-btns"><button class="btn-n" onclick="gp(2)">NEXT PHASE →</button></div>
   </div>
@@ -347,10 +388,10 @@ input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26
     <p class="dsc" style="margin-bottom:28px">You want nuclear gone? Press the button and see what happens to the world.</p>
     <div class="worldbox">
       <div class="we" id="we">🏥 💡 🏭 🚀 🌊 🏗️ ⚡ 🏥 💡 🌏</div>
-      <p id="wcap" style="font-size:16px;color:var(--text-dim);max-width:480px;margin:0 auto">Right now: 440 nuclear reactors power ~10% of global electricity. Hospitals use nuclear medicine daily. Satellites run on nuclear power.</p>
+      <p id="wcap" style="font-size:16px;color:var(--text);max-width:480px;margin:0 auto">Right now: 413 nuclear reactors power ~10% of global electricity. Hospitals use nuclear medicine daily. Satellites run on nuclear power.<span class="src" title="IAEA Power Reactor Information System (PRIS)">[5]</span></p>
       <div class="srow">
-        <div class="sbox"><div class="slbl">Nuclear Plants Active</div><div class="sval" id="sv1">440</div></div>
-        <div class="sbox"><div class="slbl">CO₂ Saved (M tons/yr)</div><div class="sval" id="sv2">2,000</div></div>
+        <div class="sbox"><div class="slbl">Nuclear Plants Active</div><div class="sval" id="sv1">413</div></div>
+        <div class="sbox"><div class="slbl">CO₂ Saved (M tons/yr)</div><div class="sval" id="sv2">1,500</div></div>
         <div class="sbox"><div class="slbl">Lives via Nuclear Medicine</div><div class="sval" id="sv3">40M+</div></div>
       </div>
       <div style="text-align:center;margin-top:26px">
@@ -358,8 +399,20 @@ input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26
         <button class="res-btn" id="resbtn" onclick="rstNuclear()">↩ BRING IT BACK</button>
       </div>
     </div>
+    <!-- FEAR: env -->
     <div id="fc-env-cards" class="igrid" style="display:none">
-      <div class="icard"><div class="ict">🌍 Cleanest Energy Source</div><p>Nuclear produces ~4g CO₂ per kWh — less than solar, wind, and far less than gas or coal.</p><span class="hstat">4g</span><span style="font-size:12px;color:var(--text-dim)">CO₂/kWh vs. 820g for coal</span></div>
+      <div class="icard"><div class="ict">🌍 Cleanest Energy Source</div><p>Nuclear produces ~5g CO₂ per kWh — less than solar, wind, and far less than gas or coal.<span class="src" title="World Nuclear News — Hinkley Point C Study">[6]</span></p><span class="hstat">5g</span><span style="font-size:12px;color:var(--text)">CO₂/kWh vs. 820g for coal</span></div>
+      <div class="icard"><div class="ict">💨 Coal's Hidden Toll</div><p>Air pollution from fossil fuels causes ~8.7 million deaths per year globally. Replacing coal with nuclear would be one of the fastest ways to clean our air.<span class="src" title="Harvard T.H. Chan School of Public Health — Fossil fuel air pollution (2021)">[7]</span></p></div>
+    </div>
+    <!-- FEAR: waste -->
+    <div id="fc-waste-cards" class="igrid" style="display:none">
+      <div class="icard"><div class="ict">🗑️ How Much Waste?</div><p>All the high-level nuclear waste ever produced in the US would fit on a single football field, stacked less than 10 yards high. Compare that to billions of tons of CO₂ released into the atmosphere each year.<span class="src" title="U.S. Department of Energy — 5 Fast Facts About Spent Nuclear Fuel">[8]</span></p></div>
+      <div class="icard"><div class="ict">🔒 Solid & Sealed</div><p>Nuclear waste is solid, stored in thick steel and concrete casks, and never released into the environment under normal operations. It does not flow, leak, or evaporate.<span class="src" title="World Nuclear Association — Storage and Disposal of Radioactive Waste">[9]</span></p></div>
+    </div>
+    <!-- FEAR: war -->
+    <div id="fc-war-cards" class="igrid" style="display:none">
+      <div class="icard"><div class="ict">⚖️ Power Plant ≠ Weapon</div><p>Reactor-grade fuel is 3–5% enriched uranium. Weapons require 90%+. The enrichment process needed to make a bomb is completely different and heavily monitored by the IAEA.<span class="src" title="World Nuclear Association — Uranium Enrichment">[10]</span></p></div>
+      <div class="icard"><div class="ict">🌐 The NPT Shield</div><p>191 countries signed the Nuclear Non-Proliferation Treaty (NPT). Civilian nuclear programs operate under strict IAEA inspections — entirely separate from military programs.<span class="src" title="United Nations Office for Disarmament Affairs — NPT">[11]</span></p></div>
     </div>
     <div class="pnav-btns"><button class="btn-b" onclick="gp(1)">← BACK</button><button class="btn-n" onclick="gp(3)">NEXT PHASE →</button></div>
   </div>
@@ -372,13 +425,13 @@ input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26
     <div class="ttl">You <span>Decide</span></div>
     <p class="dsc" style="margin-bottom:28px">Drag the slider. Compare coal and nuclear across every dimension that matters.</p>
     <div class="cmpbox">
-      <div class="cmp-labels"><span>⬛ COAL (100%)</span><span>☢️ NUCLEAR (100%)</span></div>
+      <div class="cmp-labels"><span>🏭 FOSSIL FUELS (100%)</span><span>☢️ NUCLEAR (100%)</span></div>
       <input type="range" id="cslider" min="0" max="100" value="50" oninput="updCmp(this.value)">
-      <div id="clbl" style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-dim);margin:12px 0">50% Coal / 50% Nuclear</div>
+      <div id="clbl" style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text);margin:12px 0">50% Fossil Fuels / 50% Nuclear</div>
       <div class="mdata">
-        <div class="mbox"><div class="mn">Deaths per TWh</div><div class="mbar"><div class="mfill" id="mb1" style="width:50%"></div></div><div class="mv" id="mv1">--</div><div class="mu">people per TWh</div></div>
-        <div class="mbox"><div class="mn">CO₂ Emissions</div><div class="mbar"><div class="mfill" id="mb2" style="width:50%"></div></div><div class="mv" id="mv2">--</div><div class="mu">grams per kWh</div></div>
-        <div class="mbox"><div class="mn">Land Use</div><div class="mbar"><div class="mfill g" id="mb3" style="width:50%"></div></div><div class="mv" id="mv3">--</div><div class="mu">km² per TWh</div></div>
+        <div class="mbox"><div class="mn">Deaths per TWh<span class="src" title="Our World in Data — Death rates from energy production">[12]</span></div><div class="mbar"><div class="mfill" id="mb1" style="width:50%"></div></div><div class="mv" id="mv1">--</div><div class="mu">people per TWh</div></div>
+        <div class="mbox"><div class="mn">CO₂ Emissions<span class="src" title="World Nuclear News — Hinkley Point C Study">[6]</span></div><div class="mbar"><div class="mfill" id="mb2" style="width:50%"></div></div><div class="mv" id="mv2">--</div><div class="mu">grams per kWh</div></div>
+        <div class="mbox"><div class="mn">Land Use<span class="src" title="Our World in Data — Land Use per Energy Source">[13]</span></div><div class="mbar"><div class="mfill g" id="mb3" style="width:50%"></div></div><div class="mv" id="mv3">--</div><div class="mu">km² per TWh</div></div>
       </div>
       <div class="cverd" id="cverd"></div>
     </div>
@@ -409,7 +462,7 @@ input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26
     <div class="tl" id="tl"></div>
     <div style="margin-top:26px;padding:18px;background:rgba(212,255,0,.05);border:1px solid rgba(212,255,0,.15)">
       <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--nuclear);text-transform:uppercase;margin-bottom:7px">Key Insight</div>
-      <p style="font-size:16px;color:var(--text);line-height:1.7">Today's Gen-IV reactors use <strong style="color:var(--nuclear)">passive safety</strong> — they physically cannot melt down, even without human intervention or electricity. The fear many people hold is based on 1970s–80s technology.</p>
+      <p style="font-size:16px;color:var(--text);line-height:1.7">Today's Gen-IV reactors use <strong style="color:var(--nuclear)">passive safety</strong> — they physically cannot melt down, even without human intervention or electricity. The fear many people hold is based on 1970s–80s technology.<span class="src" title="Generation IV International Forum — Sodium Fast Reactor">[24]</span></p>
     </div>
     <div class="pnav-btns"><button class="btn-b" onclick="gp(4)">← BACK</button><button class="btn-n" style="background:var(--nuclear);color:var(--black);border-color:var(--nuclear)" onclick="goPost()">TAKE THE FINAL TEST →</button></div>
   </div>
@@ -448,8 +501,39 @@ input[type=range]#cslider::-webkit-slider-thumb{-webkit-appearance:none;width:26
       <div class="disc" id="disc"></div>
     </div>
     <p style="font-family:'Orbitron',monospace;font-size:16px;color:var(--nuclear);margin-bottom:12px">"Science itself is neutral — it is human choice that determines its outcome."</p>
-    <p style="font-size:14px;color:var(--text-dim);margin-bottom:28px">In the end, it comes down to who presses the button.</p>
+    <p style="font-size:14px;color:var(--text);margin-bottom:28px">In the end, it comes down to who presses the button.</p>
+
+    <div class="refs-section">
+      <div class="refs-title">📚 Sources &amp; References</div>
+      <div class="ref-item"><span class="ref-num">[1]</span><span>World Nuclear Association — <a href="https://www.world-nuclear.org/information-library/safety-and-security/safety-of-plants/safety-of-nuclear-power-reactors.aspx" target="_blank">Safety of Nuclear Power Reactors</a></span></div>
+      <div class="ref-item"><span class="ref-num">[2]</span><span>IAEA — <a href="https://www.iaea.org/publications/3786/the-chernobyl-accident-updating-of-insag-1" target="_blank">The Chernobyl Accident: Updating of INSAG-1</a></span></div>
+      <div class="ref-item"><span class="ref-num">[3]</span><span>U.S. Nuclear Regulatory Commission — <a href="https://www.nrc.gov/about-nrc/radiation/around-us/doses-daily-lives" target="_blank">Doses in Our Daily Lives</a></span></div>
+      <div class="ref-item"><span class="ref-num">[4]</span><span>IAEA — <a href="https://www.iaea.org/newscenter/news/advances-in-nuclear-medicine-mean-patient-protection-needs-strengthening" target="_blank">Advances in Nuclear Medicine</a></span></div>
+      <div class="ref-item"><span class="ref-num">[5]</span><span>IAEA — <a href="https://pris.iaea.org/PRIS/home.aspx" target="_blank">Power Reactor Information System (PRIS)</a></span></div>
+      <div class="ref-item"><span class="ref-num">[6]</span><span>World Nuclear News — <a href="https://www.world-nuclear-news.org/Articles/Hinkley-Point-C-cleaner-than-renewables,-study-sho" target="_blank">Hinkley Point C Cleaner Than Renewables, Study Shows</a></span></div>
+      <div class="ref-item"><span class="ref-num">[7]</span><span>Harvard T.H. Chan School of Public Health — <a href="https://hsph.harvard.edu/climate-health-c-change/news/fossil-fuel-air-pollution-responsible-for-1-in-5-deaths-worldwide" target="_blank">Fossil Fuel Air Pollution & Global Deaths (2021)</a></span></div>
+      <div class="ref-item"><span class="ref-num">[8]</span><span>U.S. Department of Energy — <a href="https://www.energy.gov/ne/articles/5-fast-facts-about-spent-nuclear-fuel" target="_blank">5 Fast Facts About Spent Nuclear Fuel</a></span></div>
+      <div class="ref-item"><span class="ref-num">[9]</span><span>World Nuclear Association — <a href="https://www.world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-waste/storage-and-disposal-of-radioactive-waste.aspx" target="_blank">Storage and Disposal of Radioactive Waste</a></span></div>
+      <div class="ref-item"><span class="ref-num">[10]</span><span>World Nuclear Association — <a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/uranium-enrichment" target="_blank">Uranium Enrichment</a></span></div>
+      <div class="ref-item"><span class="ref-num">[11]</span><span>United Nations Office for Disarmament Affairs — <a href="https://disarmament.unoda.org/en/our-work/weapons-mass-destruction/nuclear-weapons/treaty-non-proliferation-nuclear-weapons" target="_blank">Nuclear Non-Proliferation Treaty (NPT)</a></span></div>
+      <div class="ref-item"><span class="ref-num">[12]</span><span>Our World in Data — <a href="https://ourworldindata.org/safest-sources-of-energy" target="_blank">Death Rates from Energy Production per TWh</a></span></div>
+      <div class="ref-item"><span class="ref-num">[13]</span><span>Our World in Data — <a href="https://ourworldindata.org/land-use-per-energy-source" target="_blank">Land Use per Energy Source</a></span></div>
+      <div class="ref-item"><span class="ref-num">[14]</span><span>NASA — <a href="https://science.nasa.gov/mission/voyager/fact-sheet/" target="_blank">Voyager Fact Sheet</a></span></div>
+      <div class="ref-item"><span class="ref-num">[15]</span><span>IAEA — <a href="https://www.iaea.org/newscenter/news/what-is-food-irradiation-and-why-is-it-important" target="_blank">What Is Food Irradiation and Why Is It Important</a></span></div>
+      <div class="ref-item"><span class="ref-num">[16]</span><span>USGS — <a href="https://water.usgs.gov/edu/gallery/watercyclekids/evaporation.html" target="_blank">Evaporation and the Water Cycle</a></span></div>
+      <div class="ref-item"><span class="ref-num">[17]</span><span>IAEA — <a href="https://www.iaea.org/topics/non-electric-applications/nuclear-desalination" target="_blank">Nuclear Desalination</a></span></div>
+      <div class="ref-item"><span class="ref-num">[18]</span><span>Imperial War Museums — <a href="https://www.iwm.org.uk/history/second-world-war/victory/the-atomic-bombs-that-ended-the-second-world-war" target="_blank">The Atomic Bombs That Ended the Second World War</a></span></div>
+      <div class="ref-item"><span class="ref-num">[19]</span><span>U.S. Nuclear Regulatory Commission — <a href="https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html" target="_blank">Three Mile Island Accident Fact Sheet</a></span></div>
+      <div class="ref-item"><span class="ref-num">[20]</span><span>IAEA INIS — <a href="https://inis.iaea.org/records/bvscj-79x04/files/30001776.pdf?download=1" target="_blank">Three Mile Island Accident — Lessons Learned</a></span></div>
+      <div class="ref-item"><span class="ref-num">[21]</span><span>IAEA / WHO / UNDP — <a href="https://www.iaea.org/newscenter/pressreleases/chernobyl-true-scale-accident" target="_blank">Chernobyl: The True Scale of the Accident</a></span></div>
+      <div class="ref-item"><span class="ref-num">[22]</span><span>World Nuclear Association — <a href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/chernobyl-accident" target="_blank">Chernobyl Accident</a></span></div>
+      <div class="ref-item"><span class="ref-num">[23]</span><span>World Nuclear Association — <a href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/fukushima-daiichi-accident" target="_blank">Fukushima Daiichi Accident</a></span></div>
+      <div class="ref-item"><span class="ref-num">[24]</span><span>Generation IV International Forum — <a href="https://www.gen-4.org/generation-iv-criteria-and-technologies/sodium-fast-reactor-sfr" target="_blank">Sodium Fast Reactor (SFR)</a></span></div>
+      <div class="ref-item"><span class="ref-num">[25]</span><span>IAEA — <a href="https://www.iaea.org/topics/small-modular-reactors" target="_blank">Small Modular Reactors</a></span></div>
+    </div>
+<div style="margin-top:28px">
     <button class="btn-p" onclick="restart()">START OVER</button>
+    </div>
   </div>
 </div>
 
@@ -868,12 +952,12 @@ const SND = (() => {
 //  QUIZ DATA
 // ══════════════════════════════════════════════
 const QD=[
-  {e:'🏥',n:'Cancer Radiation Therapy',   nuke:true,  f:'Yes! Radiation therapy uses nuclear science to destroy cancer cells, saving millions of lives annually.'},
-  {e:'💣',n:'Nuclear Warhead',             nuke:false, f:'This is a weapon — not energy. Power plants use completely different physics. Same element, entirely different purpose.'},
-  {e:'🛸',n:'Voyager Space Probe',         nuke:true,  f:'Voyager 1 & 2 are powered by RTGs — Radioisotope Thermoelectric Generators. Nuclear keeps them running 24 billion km away!'},
-  {e:'🌾',n:'Food Irradiation',            nuke:true,  f:'Gamma irradiation preserves food and eliminates bacteria worldwide — without making food radioactive.'},
-  {e:'☁️',n:'Nuclear Plant Steam Clouds',  nuke:false, f:"That's just water vapor — completely harmless. Nuclear plants release no smoke or CO₂. The 'scary clouds' are clean steam."},
-  {e:'💧',n:'Seawater Desalination',       nuke:true,  f:'Nuclear energy powers large-scale desalination plants, providing clean drinking water to millions in arid regions.'},
+  {e:'🏥',n:'Cancer Radiation Therapy',   nuke:true,  f:'Yes! Radiation therapy uses nuclear science to destroy cancer cells, saving millions of lives annually. <a class="src" href="https://www.iaea.org/newscenter/news/advances-in-nuclear-medicine-mean-patient-protection-needs-strengthening" target="_blank" title="IAEA — Advances in Nuclear Medicine">[4]</a>'},
+  {e:'💣',n:'Nuclear Warhead',             nuke:false, f:'This is a weapon — not energy. Power plants use completely different physics and enrichment levels. Same element, entirely different purpose. <a class="src" href="https://www.world-nuclear.org/information-library/safety-and-security/safety-of-plants/safety-of-nuclear-power-reactors.aspx" target="_blank" title="World Nuclear Association — Safety of Nuclear Power Reactors">[1]</a>'},
+  {e:'🛸',n:'Voyager Space Probe',         nuke:true,  f:'Voyager 1 & 2 are powered by RTGs — Radioisotope Thermoelectric Generators. Nuclear keeps them running over 24 billion km away! <a class="src" href="https://science.nasa.gov/mission/voyager/fact-sheet/" target="_blank" title="NASA — Voyager Fact Sheet">[14]</a>'},
+  {e:'🌾',n:'Food Irradiation',            nuke:true,  f:'Gamma irradiation preserves food and eliminates harmful bacteria worldwide — without making food radioactive. Approved by WHO, FAO & IAEA. <a class="src" href="https://www.iaea.org/newscenter/news/what-is-food-irradiation-and-why-is-it-important" target="_blank" title="IAEA — What Is Food Irradiation">[15]</a>'},
+  {e:'☁️',n:'Nuclear Plant Steam Clouds',  nuke:false, f:"That's just water vapor — completely harmless. Nuclear plants release no smoke or CO₂ from cooling towers. The 'scary clouds' are clean steam. <a class=\"src\" href=\"https://water.usgs.gov/edu/gallery/watercyclekids/evaporation.html\" target=\"_blank\" title=\"USGS — Evaporation and the Water Cycle\">[16]</a>"},
+  {e:'💧',n:'Seawater Desalination',       nuke:true,  f:'Nuclear energy powers large-scale desalination plants, providing clean drinking water to millions in arid regions. <a class="src" href="https://www.iaea.org/topics/non-electric-applications/nuclear-desalination" target="_blank" title="IAEA — Nuclear Desalination">[17]</a>'},
 ];
 
 // ══════════════════════════════════════════════
@@ -881,25 +965,25 @@ const QD=[
 // ══════════════════════════════════════════════
 const TL=[
   {y:'1945',n:'The Bomb Era',c:'var(--danger)',
-   p:'The atomic bombs on Hiroshima and Nagasaki fused nuclear technology and mass destruction permanently in the public mind.',
-   l:'The world created the Nuclear Non-Proliferation Treaty (NPT). Civilian nuclear programs were built separately — deliberately — to show nuclear could serve humanity.',
-   s:'Power plant designs from the start included containment structures, multiple redundant cooling systems, and fail-safe shutdown mechanisms.'},
+   p:'The atomic bombs on Hiroshima and Nagasaki fused nuclear technology and mass destruction permanently in the public mind. <a class="src" href="https://www.iwm.org.uk/history/second-world-war/victory/the-atomic-bombs-that-ended-the-second-world-war" target="_blank" title="Imperial War Museums — The Atomic Bombs That Ended WWII">[18]</a>',
+   l:'The world created the Nuclear Non-Proliferation Treaty (NPT). Civilian nuclear programs were built separately — deliberately — to show nuclear could serve humanity. <a class="src" href="https://disarmament.unoda.org/en/our-work/weapons-mass-destruction/nuclear-weapons/treaty-non-proliferation-nuclear-weapons" target="_blank" title="UN — Nuclear Non-Proliferation Treaty">[11]</a>',
+   s:'Power plant designs from the start included containment structures, multiple redundant cooling systems, and fail-safe shutdown mechanisms. <a class="src" href="https://www.world-nuclear.org/information-library/safety-and-security/safety-of-plants/safety-of-nuclear-power-reactors.aspx" target="_blank" title="World Nuclear Association — Safety of Nuclear Power Reactors">[1]</a>'},
   {y:'1979',n:'Three Mile Island',c:'var(--amber)',
-   p:'A partial meltdown in Pennsylvania triggered massive panic — but the containment systems worked exactly as designed.',
-   l:'Zero radiation-related deaths. The containment held. It exposed operator training weaknesses that needed fixing.',
-   s:'Led to complete overhaul of operator training, emergency protocols, and reactor design standards across the industry.'},
+   p:'A partial meltdown in Pennsylvania triggered massive panic — but the containment systems worked exactly as designed. <a class="src" href="https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html" target="_blank" title="U.S. NRC — Three Mile Island Fact Sheet">[19]</a>',
+   l:'Zero radiation-related deaths. The containment held. It exposed operator training weaknesses that needed fixing. <a class="src" href="https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html" target="_blank" title="U.S. NRC — Three Mile Island Fact Sheet">[19]</a>',
+   s:'Led to complete overhaul of operator training, emergency protocols, and reactor design standards across the industry. <a class="src" href="https://inis.iaea.org/records/bvscj-79x04/files/30001776.pdf?download=1" target="_blank" title="IAEA INIS — Three Mile Island Lessons Learned">[20]</a>'},
   {y:'1986',n:'Chernobyl',c:'var(--amber)',
-   p:'A flawed Soviet RBMK design — with no containment dome — combined with disabled safety systems caused a steam explosion and graphite fire.',
-   l:'31 direct deaths; ~4,000 estimated cancer-related over decades. Terrible — yet far fewer than coal mining kills every year.',
-   s:'The RBMK design is obsolete everywhere. All modern Western reactors have multiple containment layers. This accident literally redesigned global nuclear safety standards.'},
+   p:'A flawed Soviet RBMK design — with no containment dome — combined with disabled safety systems caused a steam explosion and graphite fire. <a class="src" href="https://www.iaea.org/publications/3786/the-chernobyl-accident-updating-of-insag-1" target="_blank" title="IAEA — Chernobyl Report">[2]</a>',
+   l:'Fewer than 50 confirmed deaths directly tied to the accident and its immediate aftermath — terrible, yet far fewer than fossil fuel pollution kills every single year. <a class="src" href="https://www.iaea.org/newscenter/pressreleases/chernobyl-true-scale-accident" target="_blank" title="IAEA / WHO / UNDP — Chernobyl: The True Scale">[21]</a>',
+   s:'The accident triggered a monumental shift, completely overhauling global nuclear safety. Deficient designs were aggressively modified—accelerating automatic shutdowns, redesigning control rods, and elevating fuel enrichment for absolute stability. It shattered Cold War isolation, forcing unprecedented global cooperation and new rigid international safety conventions that made a repetition of the disaster virtually impossible. <a class="src" href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/chernobyl-accident" target="_blank" title="World Nuclear Association — Chernobyl Accident">[22]</a>'},
   {y:'2011',n:'Fukushima',c:'var(--amber)',
-   p:'A 9.0 earthquake and 15-meter tsunami knocked out cooling at Fukushima Daiichi. Three reactors melted down.',
-   l:'Zero deaths from radiation. The tsunami killed ~20,000. The evacuation itself caused more deaths than the nuclear accident.',
-   s:'New passive cooling designs require no electricity or pumps. Physics alone keeps them safe. Fukushima produced the Gen-IV reactor movement.'},
+   p:'A 9.0 earthquake and 15-meter tsunami knocked out cooling at Fukushima Daiichi. Three reactors melted down. <a class="src" href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/fukushima-daiichi-accident" target="_blank" title="World Nuclear Association — Fukushima Daiichi Accident">[23]</a>',
+   l:'Zero deaths from radiation. The tsunami killed ~20,000. The evacuation itself caused more deaths than the nuclear accident. <a class="src" href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/fukushima-daiichi-accident" target="_blank" title="World Nuclear Association — Fukushima Daiichi Accident">[23]</a>',
+   s:'New passive cooling designs require no electricity or pumps. Physics alone keeps them safe. Fukushima accelerated the Gen-IV reactor movement. <a class="src" href="https://www.gen-4.org/generation-iv-criteria-and-technologies/sodium-fast-reactor-sfr" target="_blank" title="Generation IV International Forum — Sodium Fast Reactor">[24]</a>'},
   {y:'2024',n:'The Modern Era',c:'var(--green)',
-   p:'Climate change demands massive, reliable, zero-carbon energy. Renewables alone cannot provide 24/7 baseload power.',
-   l:"Nuclear has the best safety record of any energy source — statistically safer than solar per TWh. The data is unambiguous.",
-   s:'Gen-IV & SMR reactors use passive safety, molten-salt cooling, and modular design. Some designs make meltdown physically impossible by the laws of thermodynamics.'},
+   p:'Climate change demands massive, reliable, zero-carbon energy. Renewables alone cannot provide 24/7 baseload power at current technology.',
+   l:'Nuclear has the best safety record of any energy source — statistically safer than solar per TWh. The data is unambiguous. <a class="src" href="https://ourworldindata.org/safest-sources-of-energy" target="_blank" title="Our World in Data — Safest Energy Sources">[12]</a>',
+   s:'Gen-IV & SMR reactors utilize modular design and molten-salt cooling, possessing an inherent safety that reduces the probability of a reactor meltdown to near zero based on the laws of thermodynamics. <a class="src" href="https://www.iaea.org/topics/small-modular-reactors" target="_blank" title="IAEA — Small Modular Reactors">[25]</a>'},
 ];
 
 // ══════════════════════════════════════════════
@@ -943,7 +1027,12 @@ function submitPre(){
 // ══════════════════════════════════════════════
 //  FEAR TOGGLE
 // ══════════════════════════════════════════════
+let _lastTfTime={}, _lastTfCard=null;
 function tf(f){
+  const now=Date.now();
+  // Ignore accidental re-registration of the same touch within 250ms (touch-sensitivity glitch protection)
+  if(_lastTfCard===f && (now-(_lastTfTime[f]||0))<250) return;
+  _lastTfTime[f]=now; _lastTfCard=f;
   SND.initCtx();
   const c=document.getElementById('fc-'+f);
   const was=fears.includes(f);
@@ -979,11 +1068,17 @@ function gp(n){
   else      { SND.humStop(); }
   if(n===4) initQuiz();
   if(n===5) initTL();
-  // fear-specific cards
-  if(n===1 && fears.includes('explosion'))
-    document.getElementById('fc-expl-cards').style.display='grid';
-  if(n===2 && fears.includes('env'))
-    document.getElementById('fc-env-cards').style.display='grid';
+  // fear-specific cards — Phase 1
+  if(n===1){
+    document.getElementById('fc-expl-cards').style.display = fears.includes('explosion') ? 'grid' : 'none';
+    document.getElementById('fc-rad-cards').style.display  = fears.includes('radiation') ? 'grid' : 'none';
+  }
+  // fear-specific cards — Phase 2
+  if(n===2){
+    document.getElementById('fc-env-cards').style.display   = fears.includes('env')       ? 'grid' : 'none';
+    document.getElementById('fc-waste-cards').style.display = fears.includes('waste')     ? 'grid' : 'none';
+    document.getElementById('fc-war-cards').style.display   = fears.includes('war')       ? 'grid' : 'none';
+  }
 }
 
 function goPost(){
@@ -1016,7 +1111,22 @@ function updSim(){
     st.textContent='⚠ SCRAM ACTIVATED'; st.className='sim-st bad';
     warn.classList.add('on'); smsg.classList.add('on');
     if(!lastScram){ SND.scram(); lastScram=true; }
-    setTimeout(()=>{ bar.style.width='25%'; bar.style.background='var(--amber)'; lastScram=false; },1600);
+    document.getElementById('tempv').textContent=Math.round(temp)+'°C';
+    SND.humPitch(temp);
+    setTimeout(()=>{
+      bar.style.width='25%'; bar.style.background='var(--amber)'; lastScram=false;
+      // SCRAM forces rods to 100% and cooling to 100% — sync everything: bar, digital readout, sliders, AND status
+      const safeTemp=280+(100-100)*4+(100-100)*3; // = 280°C
+      document.getElementById('tempv').textContent=Math.round(safeTemp)+'°C';
+      document.getElementById('rod').value=100;
+      document.getElementById('cool').value=100;
+      document.getElementById('rodv').textContent='100%';
+      document.getElementById('coolv').textContent='100%';
+      st.textContent='● STABLE'; st.className='sim-st';
+      warn.classList.remove('on');
+      bar.style.background='var(--green)';
+    },1600);
+    return;
   } else if(temp>450){
     bar.style.background='var(--amber)';
     st.textContent='⚡ ELEVATED — MONITOR'; st.className='sim-st';
@@ -1073,8 +1183,8 @@ function rstNuclear(){
   SND.powerUp(); setTimeout(()=>SND.ambStart(),300);
   document.getElementById('we').classList.remove('dark');
   document.getElementById('we').textContent='🏥 💡 🏭 🚀 🌊 🏗️ ⚡ 🏥 💡 🌏';
-  document.getElementById('wcap').textContent='Right now: 440 nuclear reactors power ~10% of global electricity. Hospitals use nuclear medicine daily. Satellites run on nuclear power.';
-  set('sv1','440',false); set('sv2','2,000',false); set('sv3','40M+',false);
+  document.getElementById('wcap').textContent='Right now: 413 nuclear reactors power ~10% of global electricity. Hospitals use nuclear medicine daily. Satellites run on nuclear power.';
+  set('sv1','413',false); set('sv2','1,500',false); set('sv3','40M+',false);
   document.getElementById('rembtn').style.display='inline-block';
   document.getElementById('resbtn').classList.remove('on');
 }
@@ -1093,7 +1203,7 @@ function updCmp(v){
   if(Math.abs(v-lastCSlider)>=3){ SND.slider(v/100); lastCSlider=v; }
   const nc=v/100, co=1-nc;
   const deaths=+(co*24.6+nc*0.07).toFixed(2);
-  const co2=Math.round(co*820+nc*4);
+  const co2=Math.round(co*820+nc*5);
   const land=+(co*17.5+nc*0.3).toFixed(1);
   document.getElementById('mv1').textContent=deaths;
   document.getElementById('mv2').textContent=co2;
@@ -1101,14 +1211,14 @@ function updCmp(v){
   document.getElementById('mb1').style.width=Math.min(100,deaths/24.6*100)+'%';
   document.getElementById('mb2').style.width=Math.min(100,co2/820*100)+'%';
   document.getElementById('mb3').style.width=Math.min(100,land/17.5*100)+'%';
-  document.getElementById('clbl').textContent=`${Math.round(co*100)}% Coal / ${Math.round(nc*100)}% Nuclear`;
+  document.getElementById('clbl').textContent=`${Math.round(co*100)}% Fossil Fuels / ${Math.round(nc*100)}% Nuclear`;
   const verd=document.getElementById('cverd');
   if(v>=80){
     verd.style.display='block';
-    verd.textContent=`At ${v}% nuclear: ${deaths} deaths/TWh vs. 24.6 for pure coal. Nuclear is statistically the safest major energy source on Earth.`;
+    verd.textContent=`At ${v}% nuclear: ${deaths} deaths/TWh vs. 24.6 for pure fossil fuels. Nuclear is statistically the safest major energy source on Earth.`;
   } else if(v<=20){
     verd.style.display='block';
-    verd.textContent=`At ${v}% nuclear: coal is doing the work — releasing ${co2}g CO₂/kWh and causing ${deaths} deaths/TWh. Coal kills 350× more people than nuclear per unit of energy.`;
+    verd.textContent=`At ${v}% nuclear: fossil fuels are doing the work — releasing ${co2}g CO₂/kWh and causing ${deaths} deaths/TWh. Fossil fuels kill 350× more people than nuclear per unit of energy.`;
   } else {
     verd.style.display='none';
   }
@@ -1209,13 +1319,13 @@ function showRes(){
   document.getElementById('rmsg').textContent =
     drop>=40?msgs.big : drop>=20?msgs.med : drop>0?msgs.small : drop===0?msgs.zero : msgs.up;
   const disc=[
-    {i:'🛡',t:'A nuclear reactor cannot explode like a bomb — the physics are fundamentally different.'},
-    {i:'📊',t:'Nuclear kills fewer people per TWh than any other major energy source, including solar.'},
-    {i:'🏥',t:'Nuclear technology saves millions of lives through cancer treatment, food safety, and clean water.'},
-    {i:'♻️',t:'Nuclear waste is solid, small in volume, and sealed in secure containers — not released into the environment.'},
-    {i:'🌍',t:'Nuclear produces ~4g CO₂/kWh vs. 820g for coal — one of our strongest climate tools.'},
+    {i:'🛡',t:'A nuclear reactor cannot explode like a bomb — the physics are fundamentally different. Reactor fuel is 3–5% enriched vs 90%+ for weapons.',src:'[1]',url:'https://www.world-nuclear.org/information-library/safety-and-security/safety-of-plants/safety-of-nuclear-power-reactors.aspx'},
+    {i:'📊',t:'Nuclear kills fewer people per TWh than any other major energy source, including solar and wind.',src:'[12]',url:'https://ourworldindata.org/safest-sources-of-energy'},
+    {i:'🏥',t:'Nuclear technology saves millions of lives through cancer treatment, food safety, and sterile medical equipment.',src:'[4]',url:'https://www.iaea.org/newscenter/news/advances-in-nuclear-medicine-mean-patient-protection-needs-strengthening'},
+    {i:'♻️',t:'Nuclear waste is solid, small in volume, and sealed in secure containers — never released into the environment.',src:'[9]',url:'https://www.world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-waste/storage-and-disposal-of-radioactive-waste.aspx'},
+    {i:'🌍',t:'Nuclear produces ~5g CO₂/kWh vs. 820g for coal — one of our strongest tools against climate change.',src:'[6]',url:'https://www.world-nuclear-news.org/Articles/Hinkley-Point-C-cleaner-than-renewables,-study-sho'},
   ];
-  document.getElementById('disc').innerHTML=disc.map(d=>`<div class="di"><span>${d.i}</span><span>${d.t}</span></div>`).join('');
+  document.getElementById('disc').innerHTML=disc.map(d=>`<div class="di"><span>${d.i}</span><span>${d.t} <a class="src" href="${d.url}" target="_blank">${d.src}</a></span></div>`).join('');
   SND.whoosh();
   setTimeout(()=>SND.reveal(),380);
   SND.humStop(); SND.ambStop();
